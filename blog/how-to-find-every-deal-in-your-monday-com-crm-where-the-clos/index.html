@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -101,16 +102,16 @@ footer a:hover{color:var(--primary)}
 <p>Expired close dates are quiet. They do not trigger alerts. They do not show up in dashboards unless you build specifically for them. They just sit there, accumulating, while your pipeline numbers look more optimistic than they have any right to be.</p>
 <p>If you manage a monday.com CRM and have not audited your close dates recently, there is a reasonable chance that a significant portion of your open deals are already overdue — and nobody has touched them.</p>
 <p>Here is how to find every one of them, interpret what they are telling you, and decide what to do next.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>A close date is a commitment. When a rep sets one, they are forecasting that a deal will resolve by a specific date. When that date passes and the deal is still sitting open with no update, something has broken — either the deal, the process, or both.</p>
 <p>The issue is not just data hygiene. Expired close dates distort your forecast, inflate your pipeline value, and mask what is actually moving. When leadership pulls a pipeline report and it shows £400,000 in open opportunities, they assume that number reflects active, workable deals. If thirty percent of those deals have close dates from last quarter, the real number is materially different — and decisions get made on false information.</p>
 <p>Expired close dates also signal rep behavior worth understanding. Sometimes a deal genuinely slipped and needs a new date. Sometimes a rep knows the deal is dead but has not logged the loss. Sometimes a deal was never real and was added to meet pipeline coverage targets. Each of these situations requires a different response, but you cannot respond to any of them until you find them.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>monday.com gives you everything you need to surface overdue deals in a few minutes. The approach is a filtered board view that isolates every item where the status column still shows an open stage and the close date column shows a date in the past. Once you have that view, you triage what you find into three categories — genuinely alive, stalled, or dead — and handle each accordingly.</p>
 <p>The goal is not to shame reps or mass-close deals. The goal is to make your pipeline reflect reality, which makes your forecast trustworthy and your sales conversations more honest.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Create a new view on your deals board.</strong></p>
 <p>Go to your monday.com CRM board, click the Views sidebar, and add a new Table view. Name it "Overdue Open Deals."</p>
@@ -137,12 +138,12 @@ footer a:hover{color:var(--primary)}
 <p></ul></p>
 <p><strong>7. Set an automation to prevent recurrence.</strong></p>
 <p>In monday.com Automations, create a rule: when a Close Date arrives and the deal status is still open, notify the deal owner and their manager. This creates a lightweight accountability layer without requiring manual oversight.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A sales manager at a software reseller was preparing a pipeline review for the executive team. She ran the filter above for the first time and found that 31 of her 98 open deals had close dates from the previous quarter. None had been flagged. None had follow-up tasks assigned.</p>
 <p>When she worked through the triage, the breakdown looked like this: nine deals were genuinely still alive with sloppy date management, fourteen were stalled with a reasonable re-engagement path, and eight were effectively dead but had never been closed. The remaining fourteen were questionable enough that she scheduled a call with each rep before deciding.</p>
 <p>The result was a pipeline that dropped from £520,000 to £310,000 in reported open value. That sounds like bad news. It was not. It meant the forecast the executive team had been using was off by forty percent, and every resource decision based on it had been distorted. Fixing that number — even though it meant a smaller pipeline — was the single most useful thing that sales team did that quarter.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Run this audit today. It takes under an hour if your board is reasonably structured, and the output — a clear picture of what is actually alive in your pipeline — is worth considerably more than the time it takes.</p>
 <p>If you find a lot of overdue deals, do not panic. Find them, triage them honestly, close what needs closing, and put an automation in place so the same accumulation does not happen again. The filter is the easy part. The harder discipline is committing to a pipeline that only contains deals you would actually defend in a forecast meeting.</p>

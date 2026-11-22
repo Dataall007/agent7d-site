@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,16 +101,16 @@ footer a:hover{color:var(--primary)}
     
 <p>Deal ownership errors in monday.com CRM don't announce themselves. They sit quietly inside your board, accumulating zero activity, while the rep who owns them either no longer works at the company, moved to a different territory, or never should have been listed in the first place. By the time someone notices, months have passed and the prospect has either gone cold or signed with a competitor.</p>
 <p>This is a more common problem than most sales teams want to admit — and it's completely fixable if you know where to look.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Misassigned deals don't just create awkward conversations. They create dead zones in your pipeline — records that appear healthy in a board view because they have an owner and a stage, but are functionally abandoned because no one with actual accountability is watching them.</p>
 <p>The core issue is that deal ownership in monday.com is only as accurate as the last person who touched it. And in a fast-moving sales team, that means assignment errors accumulate constantly: through rep turnover, territory realignments, bulk imports, and the very human habit of sales reps assigning new deals to themselves in the moment, without checking whether they're the right owner.</p>
 <p>These errors don't just cost you deals. They distort your pipeline reporting, skew rep performance metrics, and make forecasting unreliable. A stage with twelve "open" deals sounds healthy until you realize four of them belong to someone who left six months ago.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>A structured deal ownership audit — run directly inside monday.com using filters, group-by views, and a handful of targeted automations — gives you a clean picture of which records are assigned incorrectly, which are sitting untouched, and which have no owner at all.</p>
 <p>This isn't a one-time fix. It's a repeatable process you build into your normal pipeline review rhythm so ownership gaps get caught before they become revenue leaks.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Identify the four failure modes first.</strong></p>
 <p>Deal ownership errors in monday.com typically come from the same four sources: rep turnover (the person still shows as owner after they leave), territory changes (deals weren't reassigned when accounts shifted), import errors (bulk imports defaulted to whoever ran the import), and self-assignment at creation (reps grabbed deals they shouldn't own). Knowing which you're dealing with tells you how to fix it systematically.</p>
@@ -125,11 +126,11 @@ footer a:hover{color:var(--primary)}
 <p>Set up a monday.com automation: "When a deal has no activity for X days, notify [Sales Ops] and flag the item." A second automation: "When a user is deactivated, notify [CRM Admin] of all records assigned to that user." These two rules alone will prevent most ownership errors from aging past two weeks.</p>
 <p><strong>7. Add an ownership check to your pipeline review cadence.</strong></p>
 <p>Make deal ownership validation a standing agenda item in your weekly or bi-weekly pipeline review. It takes less than ten minutes when it's routine. It takes weeks of recovery when it's not.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A sales ops manager at a mid-sized staffing agency flagged this exact issue during a quarterly pipeline review. Running a grouped owner view sorted by last activity, she found seventeen open deals assigned to reps who had either left the company, moved to different service lines, or were listed as owner purely because they'd entered the deal during a bulk import six months prior. Several of those deals had been sitting in "Qualification" for over 90 days with no outreach logged. Two of the prospects, she later confirmed, had already signed contracts with competitors. The total estimated pipeline value sitting in those seventeen records: just over $400,000. None of it was being actively worked.</p>
 <p>The fix took her team three hours. The audit that caught it took twenty minutes.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Start with your own board today. Pull up your CRM board in monday.com, run a grouped-by-owner view, sort by last activity date, and apply a filter for deals created more than 30 days ago. What you find in the next ten minutes will tell you whether this is a small cleanup job or a systemic problem that needs a dedicated audit pass.</p>
 <p>If you want a faster, more complete picture — including deals with missing values, stuck stages, and unowned records across your entire pipeline — there's a tool built specifically for this.</p>

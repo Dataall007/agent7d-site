@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,7 +101,7 @@ footer a:hover{color:var(--primary)}
     
 <p>Your monday.com pipeline total is probably wrong. Not by a little — by a lot. The number sitting at the top of your board looks authoritative, but it's almost certainly inflated by deals that haven't moved in months, records with no owner, close dates that passed quietly without anyone updating them, and value fields that were never filled in at all. None of that stops monday.com from adding those deals into your rollup column.</p>
 <p>This post will show you exactly how to strip the noise and calculate what your pipeline is actually worth.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Most monday.com sales boards are built to capture deals, not to maintain them. Items get created when a lead comes in, a value gets typed in optimistically, a close date gets picked — often arbitrarily — and then the deal moves at its own pace while the board fields stay frozen in time.</p>
 <p>The result is what I call phantom pipeline: dollar value that appears real in your summary row but has no realistic chance of converting. There are four types:</p>
@@ -108,7 +109,7 @@ footer a:hover{color:var(--primary)}
 <p><strong>2. Overdue close dates</strong> — close dates that have already passed without being updated. These are the single biggest distortion. A deal dated Q1 sitting in your Q2 pipeline still contributes its full value to the rollup.</p>
 <p><strong>3. Missing or placeholder values</strong> — deals with a $0, blank, or "TBD" in the deal value column. monday.com's sum formula either ignores these silently or treats them as zero, depending on how your column is configured — but either way, you don't know what you're actually looking at.</p>
 <p><strong>4. Unowned records</strong> — deals with no assigned rep. If no one owns it, no one is working it. Unowned deals are almost always dead pipeline.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>The fix is a pipeline integrity filter — a view within monday.com that excludes any item failing basic data hygiene. You're not deleting deals. You're separating signal from noise so your reported number reflects reality.</p>
 <p>A clean pipeline integrity view filters <em>out</em> any deal that meets one or more of these conditions:</p>
@@ -119,7 +120,7 @@ footer a:hover{color:var(--primary)}
 <p></ul></p>
 <p>The value rollup on this filtered view is your real pipeline number.</p>
 <p>You can go a step further and build a confidence-weighted pipeline figure. Create a formula column that multiplies deal value by a stage-based probability: <code>{Deal Value} * {Stage Probability}</code>. Sum that column across only the integrity-filtered view. That's the number worth reporting to leadership.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <li>Add a "Last Activity Date" date column to your board if you don't have one. Update it whenever a meaningful action is logged.</li>
 <li>Create a new view called "Pipeline Integrity." Apply filters: close date is not in the past, last activity is within 60 days, deal value is not blank and not zero, owner is not empty.</li>
@@ -127,11 +128,11 @@ footer a:hover{color:var(--primary)}
 <li>Add a "Stage Probability %" number column with values that match your sales stages (e.g., Proposal = 40%, Negotiation = 70%).</li>
 <li>Add a formula column: <code>{Deal Value} * ({Stage Probability} / 100)</code>. Sum this column in your integrity view. This is your weighted pipeline.</li>
 <li>Review the gap between your raw total and your weighted integrity total weekly, not monthly.</li>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A SaaS sales team was reporting $2.1M in pipeline to leadership each month. When we ran a column-by-column audit, $600K of that number was attached to deals with no activity in over 60 days, missing contact owners, or close dates that had already passed without being updated. Their real, workable pipeline was $1.5M — a 29% overstatement that was quietly warping their hiring decisions, their quota planning, and their forecast confidence.</p>
 <p>None of this was visible from the board's default view. The total looked fine. It wasn't.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Run the manual steps above and see what your pipeline drops to after filtering. The gap is your phantom number — and knowing it is the first step to fixing it.</p>
 <p>If you want to skip the manual work, the CRM Audit Tool for monday.com does this automatically. It scans your pipeline board, flags stale deals, missing values, overdue close dates, and unowned records, and surfaces a clean pipeline health score alongside the realistic revenue figure.</p>

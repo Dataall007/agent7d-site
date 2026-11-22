@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,16 +101,16 @@ footer a:hover{color:var(--primary)}
     
 <p>A deal sitting at 50% probability for two months isn't a deal in progress. It's a number someone typed in during qualification and never touched again. It's occupying space in your forecast, inflating your weighted pipeline, and quietly misleading every revenue conversation you're having with leadership.</p>
 <p>This post shows you how to find those deals inside monday.com, what to do with them, and why a 60-day probability audit might be the most honest thing you can do for your sales process.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Probability fields in monday.com CRMs become "set and forget" almost immediately after a deal is created. A rep opens a new item, assigns a stage, types in 40% or 60% based on gut feel, and moves on. Weeks later, nobody updates it — not because the deal hasn't moved, but because monday.com doesn't enforce updates to numeric fields the way it enforces stage changes.</p>
 <p>The result: your weighted forecast is a calculation built on stale inputs. If 30% of your probability values haven't been touched in two months, your weighted pipeline figure is fiction. You're not forecasting — you're reporting on how deals looked when they were first logged.</p>
 <p>The deeper problem is that a frozen probability is invisible from the board view unless you go looking for it. Everything appears active. The deal has a contact, a value, a stage. It looks fine. It isn't.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>Surface every deal where the probability column hasn't changed within a defined time window, then force a decision on each one: push it forward, qualify it down, or close it out.</p>
 <p>Monday.com doesn't natively track field-level change history in a way that's easy to filter on — but you can build a workable system using a combination of a "Last Updated" date column, automation, and a structured filter view. The goal is to make frozen probability visible so it stops silently inflating your forecast numbers.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Add a "Probability Last Reviewed" date column to your deals board.</strong></p>
 <p>This is separate from the built-in Last Updated column (which triggers on any field change). This column is manually updated — or better, updated via automation — specifically when probability is reviewed or changed.</p>
@@ -121,14 +122,14 @@ footer a:hover{color:var(--primary)}
 <p>Use a date difference formula between today and the Probability Last Reviewed column. Sort descending. The deals at the top have been untouched the longest.</p>
 <p><strong>5. Review this view on a defined cadence — weekly during pipeline reviews, at minimum monthly.</strong></p>
 <p>Each deal in the view needs one of three outcomes: the probability gets updated to reflect current reality, the deal gets qualified down, or it gets closed out as lost.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A professional services firm with a seven-person sales team used monday.com as their primary CRM. Every month, the sales director pulled a weighted forecast report — total deal value multiplied by probability — and presented it to the managing partner as the basis for capacity planning and hiring decisions.</p>
 <p>The numbers looked reasonable. Weighted pipeline was consistently around $480K.</p>
 <p>A CRM audit revealed that 31% of the open deals feeding that calculation hadn't had their probability field updated since the deal was created. Several were sitting at 50% — a probability the reps assigned at the first meeting and never revisited. Two deals marked at 70% had had no logged activity in four months.</p>
 <p>The actual weighted pipeline, once stale values were corrected after rep review, was closer to $310K. The sales director had been presenting a number that was $170K higher than what the team could honestly defend. Hiring decisions had been framed around that inflated figure.</p>
 <p>The fix wasn't complicated. It was the audit that made the problem visible.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Before you build filters and automations, it helps to know how widespread the problem actually is in your pipeline right now. Running a manual audit across every deal is time-consuming. A faster starting point is a structured scan that shows you which deals have frozen fields, missing values, and unowned records — all at once.</p>
 <p>Want to see what your own pipeline is losing? Run the free CRM Audit for monday.com — it scores your pipeline health and shows exactly where revenue is leaking. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>

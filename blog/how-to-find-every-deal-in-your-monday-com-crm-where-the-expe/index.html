@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,18 +101,18 @@ footer a:hover{color:var(--primary)}
     
 <p>When the number in your Deal Value field doesn't match the number in the proposal you sent, your forecast is wrong before the quarter even starts. This is one of the most common — and most invisible — sources of revenue leakage in a monday.com CRM. Nobody catches it because nobody is explicitly looking for it.</p>
 <p>Here's how to find every mismatch across your pipeline, and how to fix it systematically.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Most monday.com CRM setups have at least two places where a deal's monetary value lives: a <strong>Deal Value</strong> (or Expected Revenue) column that feeds your pipeline dashboards, and the actual quoted amount — whether that's stored in a separate column, linked to a quote document, or sitting in a file attached to the item.</p>
 <p>These two numbers should be identical. In practice, they drift constantly.</p>
 <p>A rep updates the proposal after negotiation but forgets to update the board. A discount gets applied in the quote but the original number stays in monday.com. A deal gets split into phases and only the first phase gets logged. The result is a pipeline dashboard that confidently displays a number your finance team cannot reconcile with anything in the real world.</p>
 <p>By the time you realize your Q3 forecast is off by $180,000, the quarter is already over.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>The fix is straightforward in principle: create a direct comparison between your Deal Value column and your Quoted Amount column on every open deal, and surface every record where those two numbers don't match.</p>
 <p>The challenge is that most boards weren't set up with this comparison in mind. If your quoted amount isn't stored as a structured column — if it lives in a text note, an attached PDF, or a linked HubSpot record — you have to do some architecture work before you can automate the comparison.</p>
 <p>Done right, this becomes a standing hygiene check that flags mismatches automatically, before they corrupt your forecast.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Standardize where the quoted amount lives.</strong></p>
 <p>If you don't already have a dedicated Numbers column for quoted amount, add one now. Call it "Quoted Amount" or "Proposal Value." Every rep should enter the exact figure from the most recently sent proposal here.</p>
@@ -125,11 +126,11 @@ footer a:hover{color:var(--primary)}
 <p>Use monday.com's native automations: when the Mismatch column changes to "Mismatch," notify the item's owner and ask them to reconcile the values. This removes the manager from having to chase individually.</p>
 <p><strong>6. Run the reconciliation weekly, not quarterly.</strong></p>
 <p>Weekly is the rhythm that actually prevents forecast corruption. Quarterly is cleanup after the damage is done.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A SaaS sales team with 11 reps and roughly 200 open deals at any given time ran this exercise for the first time. They found 34 deals where the Deal Value and Quoted Amount didn't match. The total variance was $312,000 — some deals were overvalued in the CRM (proposals had been discounted), some were undervalued (upsells had been added to quotes but never updated in monday.com).</p>
 <p>Their quarterly forecast had been built entirely from the Deal Value column. The actual expected revenue, based on real proposals in the field, was $218,000 lower. That's a meaningful miss — and it was entirely preventable with a two-column comparison.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>If you want to find these mismatches across your pipeline today, start with Step 1 above. If your board architecture isn't set up for it yet, that's the first thing to fix.</p>
 <p>And if you want a faster answer about where your pipeline data is breaking down — not just deal value mismatches, but missing owners, stuck deals, blank fields, and other revenue leaks — the CRM Audit Tool will show you the full picture in minutes.</p>

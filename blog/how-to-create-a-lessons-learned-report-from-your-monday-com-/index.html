@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -102,11 +103,11 @@ footer a:hover{color:var(--primary)}
 <p>This is not a discipline problem. It's a timing problem. By the time a project closes, the team is already mid-sprint on the next one, the client is waiting for handover docs, and the board is being archived. No one has two hours to reconstruct what went wrong six weeks ago from memory.</p>
 <p>The result: institutional knowledge walks out the door with every finished project, and the same problems resurface in the next engagement.</p>
 <p>Here's the fix — and it starts with recognising that your monday.com board already contains most of what belongs in a lessons learned report.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Lessons learned documents fail at the process level, not the intention level. The standard approach asks team members to recall, synthesise, and write a structured retrospective at exactly the moment they have zero capacity to do it. The project is over. Energy is gone. The board is getting archived.</p>
 <p>What makes this a <em>board data problem</em> rather than a culture problem: every signal you need for a meaningful lessons learned report was captured in real time, inside monday.com, throughout the entire project. Timeline slippage, late task completions, unresolved blockers left in update threads, workload imbalances, status changes that bounced back and forth — it's all there. The problem isn't missing information. The problem is that no one has a structured way to pull it out and turn it into a readable document before the board disappears.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>Stop treating lessons learned as a writing exercise. Treat it as a data extraction and formatting exercise.</p>
 <p>monday.com records far more than most teams realise:</p>
@@ -117,7 +118,7 @@ footer a:hover{color:var(--primary)}
 <li><strong>Timeline vs. actual delivery gaps</strong> — the delta between planned and actual finish dates is one of the most honest data points in any retrospective</li>
 <p></ul></p>
 <p>A well-structured lessons learned report doesn't ask people to remember. It asks them to <em>confirm and contextualise</em> data that already exists.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Define your lessons learned template before close-out begins.</strong> A solid structure includes: project summary, original scope vs. delivered scope, schedule performance (planned vs. actual milestones), resource and budget notes, what worked well, what didn't, and recommended process changes.</p>
 <p><strong>2. Map each section to a monday.com data source.</strong> Timeline gaps come from your date columns. Scope drift shows up in items added after project start. Blockers live in update threads. Wins often appear in client-facing status columns or comments from your team.</p>
@@ -125,13 +126,13 @@ footer a:hover{color:var(--primary)}
 <p><strong>4. Separate your lessons learned report from your project closure report.</strong> A closure report documents <em>what was delivered</em>. A lessons learned report documents <em>what to do differently</em>. Both are valuable; they serve different audiences. Closure goes to the client. Lessons learned stays internal.</p>
 <p><strong>5. Use DocuAI to generate the report directly from your board.</strong> Select the closed board, apply your lessons learned template, and DocuAI pulls the relevant item data — dates, statuses, assignees, notes — into a structured, formatted document. No copying, no reformatting.</p>
 <p><strong>6. Build generation into your close-out automation.</strong> In monday.com, create an automation that triggers when a project status column changes to "Complete." Include a step that prompts the delivery lead to generate the lessons learned report via DocuAI before the board moves to archive. Make it a gate, not a suggestion.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A digital agency delivery lead — experienced, well-organised — openly admits her team has never produced a lessons learned report for any client project in three years. Not because they don't value retrospectives. They run sprint retros. They debrief internally. But a structured, written lessons learned document? It's always the same story: by the time someone finds time to write it, the project has been archived, the team has moved on, and reconstructing the detail feels pointless.</p>
 <p>When she mapped her board data against a lessons learned template, she found everything she needed was already there. A seven-week project that delivered two weeks late had the explanation sitting in five update thread comments from week three, when a third-party API integration stalled. The workload column showed two developers at 140% capacity during that same period. The status history showed four items bouncing between "In Progress" and "Stuck" across a ten-day window.</p>
 <p>With DocuAI, she generated the full lessons learned report in under four minutes from the archived board data. The document flagged the integration risk, the resourcing gap, and the two-week delay — with the data to back it up. She shared it with her ops director and used it to update the agency's project intake checklist for all future API-dependent work.</p>
 <p>That's one report. Across a portfolio of twenty projects a year, the compounding value is significant.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>If you're a monday.com user, the groundwork is already done. Your boards are generating lessons learned data on every project, every day. The gap is the step between "data exists" and "document exists."</p>
 <p>Start here:</p>
@@ -140,7 +141,7 @@ footer a:hover{color:var(--primary)}
 <li>Add a close-out automation that makes report generation a required step before archiving</li>
 <li>Use DocuAI to generate the report from your board data — no manual document assembly required</li>
 <p>The goal is to make lessons learned the easiest project artefact to produce, not the hardest. When the report writes itself from data your team already captured, there's no longer a reason to skip it.</p>
-<p>---</p>
+<hr class="md-rule">
 <p>Ready to stop copying data into documents? Try DocuAI for monday.com — it generates professional proposals, contracts, and reports from your item data in seconds. <a href="https://agent7d.com/products/docuai/">Get started free</a></p>
   </div>
   <div class="cta-box">

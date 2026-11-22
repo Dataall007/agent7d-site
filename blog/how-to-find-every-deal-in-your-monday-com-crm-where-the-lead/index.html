@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,18 +101,18 @@ footer a:hover{color:var(--primary)}
     
 <p>If you don't know where a deal came from, you can't know where to invest next. That sounds obvious. Yet most monday.com pipelines are quietly accumulating deals where the lead source field is empty, defaulted to a placeholder, or filled in with something useless like "Other." The result is that your marketing attribution is built on a foundation of gaps — and the decisions you make from it are worse than useless.</p>
 <p>This post shows you exactly how to find every deal with missing lead source data in your monday.com CRM, why it matters more than most teams realize, and how to fix it systematically.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Lead source is arguably the most important field in a CRM. It connects every deal to the channel that generated it — paid search, referral, outbound, organic, event, whatever your mix looks like. Without it, you can't calculate true channel ROI, you can't compare customer lifetime value by acquisition source, and you can't make an evidence-based argument for where next quarter's budget should go.</p>
 <p>And yet lead source is consistently the most ignored field in most monday.com CRMs.</p>
 <p>Why? A few reasons. Sales reps are focused on moving deals forward, not filling in administrative fields. If lead source isn't required at the point of creation, it gets skipped. If the dropdown options don't match how deals actually arrive, reps leave it blank rather than pick something wrong. And if no one is auditing the field, no one notices the gaps accumulating.</p>
 <p>The real cost isn't data hygiene. It's budget decisions made on bad signal. When 40%, 50%, or 60% of your closed-won deals have no source attached, every channel report you produce is fiction.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>The fix has two parts: visibility and enforcement.</p>
 <p>First, you need to see the full scope of the problem — every deal in your pipeline where lead source is blank, null, or defaulted. Most teams have no idea how many records this affects until they actually pull the filter. Second, you need a process to backfill what you can and enforce completion going forward so the gap stops growing.</p>
 <p>monday.com gives you the tools to do both. The challenge is knowing exactly how to configure them.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Create a filtered view for blank lead source</strong></p>
 <p>Open your CRM board (or Deals board) and add a new filter. Set the condition to: Lead Source — is empty. Save this as a named view — something like "Missing Lead Source" — so your team can return to it regularly.</p>
@@ -124,14 +125,14 @@ footer a:hover{color:var(--primary)}
 <p>monday.com doesn't natively enforce required fields in the same way some CRMs do, but you can get close. Use an automation: when a deal is created and lead source is empty, trigger a notification to the record owner asking them to fill it in. Set a board-level expectation in your team documentation that deals cannot move past the first stage without a source attached. Some teams use column permissions to make the field visible and prominent at creation.</p>
 <p><strong>5. Add lead source to your weekly pipeline review</strong></p>
 <p>If it's not in the room, it won't get filled in. Add a "Missing Lead Source" count to whatever dashboard you review weekly. Make the gap visible on a recurring basis and it will close.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A professional services firm — running paid search, a referral programme, and an outbound SDR team — wanted to assess which channel was driving the most revenue. They pulled their closed-won deals from the past 18 months and ran the analysis.</p>
 <p>The problem: 60% of those deals had no lead source recorded in monday.com.</p>
 <p>The remaining 40% showed referral as the top channel. But since the majority of deals had no source, that finding was statistically meaningless. Paid search looked weak — but was it actually weak, or were half the paid deals just untagged? The SDR team's numbers looked modest — but the same question applied.</p>
 <p>The result was that the leadership team made their next budget allocation based on gut feel, which is exactly what the CRM was supposed to prevent. They ended up cutting paid search spend, only to find out six months later — after a manual audit of their email history — that several of their highest-value clients had originally come in through paid campaigns that were never attributed.</p>
 <p>The cost of missing lead source data in monday.com wasn't a data problem. It was a $200K+ misallocation of marketing budget.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Before you fix anything, you need to know what you're dealing with. Run the lead source filter on your board right now and look at the number. Then check what percentage of your closed-won deals are in that view.</p>
 <p>If it's under 10%, you have a manageable cleanup task. If it's over 30%, you have a systematic attribution problem that is actively distorting every channel decision you make.</p>

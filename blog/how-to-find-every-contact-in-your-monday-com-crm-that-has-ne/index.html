@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,20 +101,20 @@ footer a:hover{color:var(--primary)}
     
 <p>Most monday.com pipelines have a graveyard hiding in plain sight. Contacts were added, assigned to a stage, and then nothing. No call logged. No email sent. No next-action date. They sit there, slowly going cold, while your team focuses on the deals already in motion.</p>
 <p>This is not a laziness problem. It is a visibility problem. Here is how to fix it.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Uncontacted leads in a monday.com CRM accumulate for three predictable reasons.</p>
 <p><strong>First, intake is faster than capacity.</strong> Inbound enquiries get added — from web forms, referrals, direct calls — but there is no enforced handoff. The lead exists in the board. No one owns the next step.</p>
 <p><strong>Second, ownership is ambiguous.</strong> A contact is assigned to a rep who is overloaded, on holiday, or no longer with the company. The record stays in the pipeline but effectively belongs to no one.</p>
 <p><strong>Third, there is no visibility mechanism.</strong> If your board does not surface "zero activity" contacts visually, you will never naturally encounter them. The pipeline view shows movement and urgency. Dormant records are invisible until someone goes looking — and without a process, no one goes looking.</p>
 <p>The result is predictable. A meaningful percentage of your pipeline represents real revenue that has simply been abandoned by accident.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>Two columns make "never contacted" visible without any automation or paid add-ons.</p>
 <p><strong>Column one: Last Activity Date.</strong> This is a Date column that your team updates — or that you populate via automation — every time a meaningful touchpoint occurs. A call, an email reply, a meeting. If this column is blank or more than 30 days old, that contact has gone quiet.</p>
 <p><strong>Column two: Next Action Date.</strong> Also a Date column. This represents the committed next step. If it is blank, there is no follow-up scheduled. If it is in the past, it was missed.</p>
 <p>Together, these two columns create a binary test: a contact with no Last Activity Date and no Next Action Date has never been meaningfully touched. That is your uncontacted leads list.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p>Here is the filter recipe to build a zero-activity view in monday.com right now.</p>
 <li>Open your CRM board and click <strong>Filter</strong> in the top toolbar.</li>
@@ -124,13 +125,13 @@ footer a:hover{color:var(--primary)}
 <li>Add a secondary sort by <strong>Date Added</strong> (ascending) so the oldest uncontacted records surface first.</li>
 <p>You now have a permanent, live view that shows every contact with no logged activity and no scheduled follow-up. Bookmark it. Review it weekly.</p>
 <p>To age the list, add a Formula column that calculates days since the record was created. Contacts under 30 days are recoverable with a simple outreach sequence. Contacts over 90 days need a different approach entirely — the context has changed, and your opening message needs to acknowledge the gap honestly rather than pretending time has not passed.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A commercial real estate broker was pulling inbound enquiries from three sources into monday.com: a web form, referrals from two partner firms, and direct calls logged manually by the front desk. The pipeline looked active. Deals were moving.</p>
 <p>When they built the Never Contacted view using the method above, the number stopped them cold. Thirty-four percent of contacts in the CRM had no activity logged and no next-action date set. Some were three weeks old. Several were from the previous quarter.</p>
 <p>The triage framework they applied was straightforward. Contacts added within 30 days: immediate personal outreach with a specific, relevant opener tied to their original enquiry. Contacts between 30 and 90 days: a re-engagement sequence acknowledging the delay, offering something concrete. Contacts over 90 days: a one-time honest re-engagement attempt, and if no response within two weeks, archived with a tag so the record stays clean but retrievable.</p>
 <p>Within six weeks, they had converted three deals directly from that dormant list. One had been sitting untouched for 67 days.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Build the filter view today. It takes under five minutes and will immediately show you what percentage of your pipeline has gone dark without you realising.</p>
 <p>If you want a faster answer — and a full picture of where else your pipeline is leaking — there is a better starting point.</p>

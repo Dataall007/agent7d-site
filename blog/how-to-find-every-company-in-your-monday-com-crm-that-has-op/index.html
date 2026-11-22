@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,28 +101,28 @@ footer a:hover{color:var(--primary)}
     
 <p>There is a category of broken data in monday.com CRMs that nobody talks about enough: the orphaned account. A company record with active deals attached, pipeline value assigned, and absolutely no reachable human being connected to it. Nobody owns the relationship. Nobody is being emailed. The deal just sits there, aging quietly, while your revenue forecast stays optimistically inflated.</p>
 <p>This is a monday.com CRM account hygiene problem, and it is more common than most revenue teams realize.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>An orphaned account looks healthy from a distance. It has a company name. It has deal value. It might even have a stage assigned — "Proposal Sent" or "Negotiation." But dig one level deeper and you find that the contact linked to that company left the organization six months ago, or was never properly entered, or got deleted when someone cleaned up duplicates without checking what was attached.</p>
 <p>The company record exists. The deal exists. The relationship does not.</p>
 <p>This matters because deals do not close themselves. Without a live contact who has authority and interest, every dollar attached to that company is theoretical. Worse, it is polluting your pipeline data — skewing your win rate calculations, inflating your forecast, and giving your team false confidence about where you actually stand.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>The fix is a structured account audit: a deliberate pass through your monday.com CRM that surfaces every company record where deals are active but no valid contact exists. Once you can see the list, you can make real decisions — chase, reassign, or close lost — instead of letting these records drift indefinitely.</p>
 <p>monday.com gives you the tools to do this. The work is in knowing how to connect them.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Map your board relationships first.</strong> In a well-structured monday.com CRM, you have at least three boards: Companies, Contacts, and Deals. Your Contacts board should have a Connect Boards column linking each contact to a Company. Your Deals board should link to both. If this structure is not in place, that itself is an audit finding.</p>
 <p><strong>2. Create a filtered view on your Contacts board.</strong> Filter for contacts where the Status column equals something inactive — "Left company," "Unresponsive," "Invalid," or whatever your team uses. If you do not have a contact status column, add one now. That absence is the root cause of orphaned accounts.</p>
 <p><strong>3. Pull the linked companies from that filtered view.</strong> Using the Mirror column, surface the Company name for every inactive or missing contact. Export this as a CSV or use monday.com's dashboard widgets to aggregate it.</p>
 <p><strong>4. Cross-reference against your Deals board.</strong> Filter your Deals board for open deals — any stage that is not Closed Won or Closed Lost. Now compare the company list from step three against the companies attached to open deals. The overlap is your orphaned account list.</p>
 <p><strong>5. Work the list.</strong> For each orphaned account, assign an owner and give them one task: find a new contact within 14 days or close the deal as lost. No third option. Dead pipeline is worse than no pipeline.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A B2B consulting firm with around 40 active accounts ran this process manually and found 17 company records where the linked contact had left the client organization — in most cases months earlier. Three of those companies had deals still marked as active, totaling $180,000 in combined value. No one had touched them. No follow-up had been sent. The deals were simply sitting there because no one had a system to notice they were broken.</p>
 <p>Of the three, one deal was recoverable — the new stakeholder at that company was identified through LinkedIn, outreach was made, and the deal eventually closed. The other two were closed lost, which was uncomfortable but freed the team from forecasting revenue that was never going to arrive.</p>
 <p>The real cost was not the $120,000 written off. It was the months of distorted forecasting that came before the audit.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Before you build filters and mirror columns, you need to know how bad the problem actually is. For most teams, the orphaned account issue is just one symptom of broader monday.com CRM account hygiene problems — stuck deals, unowned records, missing fields that should be mandatory.</p>
 <p>Auditing this manually takes hours. Knowing where to look takes experience most teams do not have in-house.</p>

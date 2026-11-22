@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,16 +101,16 @@ footer a:hover{color:var(--primary)}
     
 <p>A deal that hasn't moved in 90 days isn't a live opportunity. It's a placeholder with a dollar value attached to it, and it's quietly inflating your pipeline while giving you a false sense of what's actually closable this quarter. If your forecast is built on numbers that include these deals, your forecast is wrong.</p>
 <p>Here's how to find every one of them in monday.com, why they stalled, and what to do about each one.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Stuck deals are the most dangerous kind of pipeline pollution — not because they're obviously broken, but because they look fine. They have a stage. They have a value. They have an owner. On a dashboard, they register as healthy. But nothing has happened in three months.</p>
 <p>Ninety days is the threshold where a stalled deal stops being "slow" and starts being "probably dead." At that point, the contact has almost certainly moved on mentally, the internal champion may have changed, and the competitive landscape has shifted. Treating these records as real pipeline doesn't just distort your forecast — it affects where reps focus their time and what leadership believes is coming in.</p>
 <p>The longer these deals stay on the board unchallenged, the harder it becomes to make accurate revenue decisions. That's the real cost.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>monday.com gives you enough filtering and formula capability to surface every stuck deal in your pipeline in under ten minutes. The goal is to build a filtered view that isolates any deal where the stage column has not changed in more than 90 days, flag the underlying cause, and then make a clean decision: revive, reassign, or close as lost.</p>
 <p>Once you've run this process once, it becomes a recurring habit — not a crisis cleanup.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Add a "Last Stage Change" date column to your board.</strong></p>
 <p>If you don't already track this, add a Date column called "Stage Last Updated." Use a monday.com automation to populate it: <em>When Status changes, set Date to today.</em> Run this going forward and manually audit older records.</p>
@@ -130,12 +131,12 @@ footer a:hover{color:var(--primary)}
 <p></ul></p>
 <p><strong>6. Remove duplicates before closing.</strong></p>
 <p>Cross-check against your Closed Won records. Duplicate deals inflate pipeline twice: once when they're open, once when they're never cleaned up.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A SaaS sales team ran this exact audit and found 22 deals totaling $340,000 sitting at "Proposal Sent" — untouched for over three months. Not one had a next action logged. Four were assigned to a rep who had left the company two months earlier. Two were duplicates of deals already marked Closed Won.</p>
 <p>Their reported pipeline showed $340K in late-stage opportunity. Their actual pipeline showed something much smaller. The difference wasn't a bad quarter — it was bad data that had never been challenged.</p>
 <p>After triaging, they revived six deals, reassigned three, and closed thirteen as lost. Their pipeline shrank on paper. Their forecast accuracy improved significantly.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>To prevent 90-day stalls from accumulating in the first place, build two automations into your monday.com board: one that sends a rep notification when a deal hasn't changed stage in 30 days, and one that flags the record in a stalled view at 60 days. Catching deals at 30 days costs you a five-minute conversation. Catching them at 90 days costs you a full audit.</p>
 <p>The filter view you built above? Schedule a team review of it once a month. Put it on the calendar. Make it the first agenda item in your pipeline review meeting. Stale deals accumulate in silence — the only way to stop them is to look deliberately.</p>

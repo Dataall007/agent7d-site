@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,16 +101,16 @@ footer a:hover{color:var(--primary)}
     
 <p>Every project manager who uses monday.com for resource planning knows the moment it happens. The client emails: "Can you send us an overview of who will be working on this and when?" And instead of pointing to data you already have, you open a blank Word document and start typing.</p>
 <p>This post is about closing that gap — and making your resource plan board good enough to never start from scratch again.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Most teams treat their monday.com boards as internal tools and their client documents as a separate, parallel artifact. The result is a two-step process that burns time and introduces errors.</p>
 <p>Take a consulting firm project lead — let's call her Nadia. Before every new engagement, Nadia spends roughly two hours converting her internal resource plan into a client-facing team overview. She screenshots the timeline, manually types roles and allocations into a Word table, reformats job titles so they sound less like internal shorthand, and then chases down headshots or bios if the client expects them. By the time she sends it, the board has already changed.</p>
 <p>This is the staffing proposal problem: the data exists in monday.com, but the document does not. So teams leave the platform, rebuild the information by hand, and create a document that immediately starts drifting from reality.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>The fix has two parts. First, design your resource plan board so it explicitly contains the fields a staffing proposal needs — not just the fields your operations team uses internally. Second, use a tool that reads those fields and generates the formatted document for you, without manual copying.</p>
 <p>When those two things work together, generating a staffing proposal from monday.com becomes a one-minute task, not a two-hour one.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>Map your columns to proposal fields.</strong> A staffing proposal typically answers six questions: Who is working on this? What is their role? What will they specifically do? How much of their time is committed? When are they involved? And what do they deliver? Monday.com already supports all of this — you just need the columns to be explicit.</p>
 <ul><li><strong>People column</strong> → Who is assigned</li>
@@ -122,15 +123,15 @@ footer a:hover{color:var(--primary)}
 <p><strong>Use one item per person per phase, not one item per person.</strong> If a developer is involved in discovery and then again in build, give them two rows. This lets your timeline and effort columns reflect the actual shape of their involvement rather than a blurred average.</p>
 <p><strong>Add a "Bio Summary" text column.</strong> Keep it to two or three sentences. This is the column DocuAI pulls when building the team section of a proposal. Writing it once means you never retype it.</p>
 <p><strong>Keep deliverables at the assignee level, not just the project level.</strong> Clients want to see what each person is accountable for — not just a project-level scope summary.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>Nadia restructured her resource plan board using exactly these columns. Before a new engagement with a financial services client, she had twelve items — three team members across four project phases. Each item had a client-facing role, a bio summary, an effort percentage, a timeline, and a deliverables note.</p>
 <p>She installed DocuAI, selected the board, and generated a staffing proposal in about forty seconds. The output included a formatted team table, a timeline section with phase-by-phase assignments, and individual team member profiles pulled from the bio summary column — all branded with her firm's logo and colors. Total time from board to sent document: under three minutes. When the timeline shifted two weeks later, she updated monday.com, regenerated the document, and sent a revised version the same day.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Open your current resource plan board and audit it against the columns listed above. Add the ones that are missing — particularly "Client-Facing Role," "Effort," and "Bio Summary." Restructure items so each row represents one person in one phase. That alone makes your board more useful internally, regardless of anything else.</p>
 <p>Once the board is clean, DocuAI reads it and assembles the staffing proposal automatically — pulling the right fields, applying your formatting, and producing a document you can send directly to the client.</p>
-<p>---</p>
+<hr class="md-rule">
 <p>Ready to stop copying data into documents? Try DocuAI for monday.com — it generates professional proposals, contracts, and reports from your item data in seconds. <a href="https://agent7d.com/products/docuai/">Get started free</a></p>
   </div>
   <div class="cta-box">

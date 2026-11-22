@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,18 +101,18 @@ footer a:hover{color:var(--primary)}
     
 <p>Most monday.com users send proposals the same way: open a Word doc or PDF template, switch back to the board, copy the client name, paste it in, grab the deal value, paste that, check the timeline, paste that too. Repeat for every field. Somewhere in that process, a number gets transposed, a date is yesterday's, or a scope description still says "TBD."</p>
 <p>The fix isn't a better template. It's fixing what's on your board before a document is ever opened. monday.com formula columns can do the heavy lifting — and once your board is structured correctly, generating a proposal becomes a one-click action instead of a 40-minute ordeal.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Blank or mismatched fields are the single biggest source of delay in client documents — and they almost always trace back to the same root cause: data lives in the board in one format and needs to appear in a document in a completely different format.</p>
 <p>A deal value stored as a raw number becomes "$12,500.00" in the proposal. A start date stored in a Date column needs to read "Monday, June 9, 2025" in a contract. A scope stored across five checklist items needs to appear as a clean paragraph summary.</p>
 <p>When none of that transformation happens automatically, someone has to do it by hand. And when it's done by hand under deadline pressure, errors follow. Clients notice. Deals slow down.</p>
 <p>The deeper problem is that most boards aren't built with document output in mind. Columns get added reactively, naming is inconsistent, and critical fields — the ones that show up in every proposal — are scattered or missing entirely.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>Four monday.com column types map cleanly onto the fields that appear in almost every client proposal: <strong>Text</strong>, <strong>Numbers</strong>, <strong>Date</strong>, and <strong>Mirror</strong>. When you structure your board around these four intentionally, and use Formula columns to transform raw data into document-ready output, you eliminate the manual step entirely.</p>
 <p>Formula columns are the bridge. They sit between the raw data your team enters and the clean, formatted strings a document tool can pull directly. Think of them as invisible pre-formatters that run every time a value changes.</p>
 <p>The goal is simple: by the time a proposal needs to be generated, every field it requires should already exist on the item — formatted, accurate, and current — with zero manual intervention.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Build your four anchor columns first.</strong></p>
 <p>On every deal item, ensure you have: a plain Text column for Client Name, a Numbers column (set to currency) for Deal Value, a Date column for Proposal Date, and a Timeline column for project start and end.</p>
@@ -125,13 +126,13 @@ footer a:hover{color:var(--primary)}
 <p>Use a naming convention like <code>[DOC] Deal Value</code>, <code>[DOC] Timeline</code>, <code>[DOC] Scope Summary</code>. This makes it immediately obvious which columns are document-ready and which are working columns for your team.</p>
 <p><strong>6. Audit for completeness before any document runs.</strong></p>
 <p>Add a Status column called "Proposal Ready" that your team flips manually once all <code>[DOC]</code> columns are populated. This single gate eliminates blank-field errors downstream.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A digital agency running eight to twelve proposals per month was spending roughly 40 minutes per proposal — most of it copying data between their monday.com board and a Word template. Dates were frequently wrong because someone updated the Timeline column after the proposal was already drafted. Scope descriptions were copy-pasted from Slack threads, not the board.</p>
 <p>They restructured their board using the approach above: four anchor columns, three formula columns with the <code>[DOC]</code> prefix, Mirror columns pulling from subitems, and a "Proposal Ready" status gate.</p>
 <p>Once the board was clean, they connected DocuAI to pull directly from those <code>[DOC]</code> columns. Proposal generation dropped from 40 minutes to under five. The remaining time is spent on the client-specific cover message — which is exactly where human attention belongs.</p>
 <p>The column work took one afternoon. The return has been permanent.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Start with one board — your most active deals board. Audit which fields appear in every proposal you send. Build those as anchor columns first, then layer the formula columns on top using the recipes above. Name everything with the <code>[DOC]</code> prefix so your team knows what's document-ready at a glance.</p>
 <p>Once your columns are clean and consistent, document generation becomes a data-pull, not a copy-paste session. That's exactly what DocuAI is built for.</p>

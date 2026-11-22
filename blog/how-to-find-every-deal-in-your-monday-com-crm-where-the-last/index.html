@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -101,16 +102,16 @@ footer a:hover{color:var(--primary)}
 <p>There's a category of pipeline problem that never shows up on a forecast call. It doesn't trigger any alerts. Your monday.com board looks fine — deals are open, close dates are populated, amounts are logged. Everything appears to be moving.</p>
 <p>Except it isn't. Some of those deals haven't had a single touchpoint in months. And the close date listed is already in the past.</p>
 <p>This is a monday.com pipeline activity audit problem, and it's more common — and more expensive — than most sales teams realize.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>When a deal's last recorded activity predates its close date and the deal is still sitting open, you're not looking at a sales problem. You're looking at a data problem with direct revenue consequences.</p>
 <p>A close date is a prediction. It should be grounded in recent context — a conversation, a follow-up, a proposal revision. When the most recent activity happened weeks or months before that predicted date, the close date is fiction. It's optimism that was never revisited and never cleaned up.</p>
 <p>The real damage isn't just an inaccurate forecast. It's that these deals consume mental space, distort your pipeline coverage ratio, and quietly inflate ARR projections that leadership is making real decisions against. A $280K pipeline that's actually $80K of real opportunity is a planning disaster waiting to surface at exactly the wrong moment.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>Surface every deal where the last activity date is older than the close date, and the deal is still marked open. Then triage those deals based on recoverability — not gut feel, but signals already living inside your monday.com board.</p>
 <p>This requires two things: the right filtered view, and a scoring rubric you can apply in minutes per deal.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Make sure you're capturing last activity dates.</strong> If you're using monday.com's CRM template or a custom CRM board, you should have a Date column for last activity (sometimes called "Last Touch," "Last Contact," or similar). If you're logging activity through updates or linked boards, you may need to add a manual or automated Date column that reflects the most recent logged interaction.</p>
 <p><strong>2. Build a filtered view.</strong> In your Deals board, click Filter and add these conditions:</p>
@@ -126,12 +127,12 @@ footer a:hover{color:var(--primary)}
 <p></ul></p>
 <p><strong>4. Score each deal by recoverability.</strong> Use columns already in your monday.com board: deal size, lead source, last activity date, and contact role. A deal worth $50K+ with a VP-level contact and a lead source that historically converts is worth one serious re-engagement attempt. A $4K deal with a cold contact from 120 days ago probably isn't.</p>
 <p><strong>5. Take action in two buckets.</strong> Genuinely dead deals get marked Lost with a reason logged. Recoverable deals get a task assigned with a specific follow-up date — not a note, a concrete next action with an owner.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A 12-person SaaS sales team ran this exact filter on their monday.com pipeline. They found 34 open deals where the last recorded activity was more than 90 days older than the listed close date. Combined pipeline value: $280K.</p>
 <p>After a two-hour triage session, they moved 26 deals to Lost. Six got assigned to reps for re-engagement. Two converted within 30 days — one of which had been sitting frozen for four months. Total recovered pipeline: $47K. The rest of the $280K came off the books, which actually improved their forecast accuracy by enough that leadership changed their hiring timeline based on the corrected number.</p>
 <p>The cost of that cleanup was one afternoon. The cost of not doing it would have been a missed plan and a confused Q4.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Pull your Frozen Deals view today. If you have a Last Activity Date column and a Close Date column, you can have this filter live in under ten minutes. Do the triage. Mark losses as losses. Assign follow-ups to real humans with real deadlines.</p>
 <p>Then schedule this as a quarterly sweep — 60 minutes, standing calendar invite, non-negotiable. Pipeline hygiene that compounds quarterly is the difference between a forecast you trust and one you're constantly apologizing for.</p>

@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,7 +101,7 @@ footer a:hover{color:var(--primary)}
     
 <p>Most sales leaders who come to me with a forecast accuracy problem assume the issue is deal velocity — deals taking longer to close than expected. Nine times out of ten, the real problem is sitting in the Deal Value column, and it was created on the day the record was first added.</p>
 <p>Bad forecast numbers in monday.com are rarely caused by missing deal values. They're caused by deal values that were entered inconsistently and never corrected. By the time you're trying to call a number at the end of the quarter, you're averaging over a field that contains five different things, all labeled the same way.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>Your monday.com pipeline total is a sum. Every value in your Deal Value column gets added together and presented as a single figure. The problem is that column has no memory — it doesn't know whether the number inside it represents an annual contract value, a three-year total, a pre-discount estimate, or a figure in the wrong currency that your board member entered after a flight from New York.</p>
 <p>When your revenue forecast pulls from that column, it treats every number as equivalent. A £40,000 entry that represents year one of a three-year contract sits next to a £40,000 entry that represents the total contract value. They look identical. Your pipeline total is wrong before you've even thought about close probability.</p>
@@ -111,11 +112,11 @@ footer a:hover{color:var(--primary)}
 <li><strong>Currency inconsistencies</strong> — International deals entered in local currency without conversion, or converted incorrectly at the time of entry and never updated.</li>
 <li><strong>Values updated at close but not corrected retroactively</strong> — A deal that expanded from £25,000 to £35,000 has the original figure sitting in the column because nobody went back to fix it.</li>
 <p>Each of these errors is small on its own. Together, they make your monday.com pipeline figure a number you can't trust.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>The fix is not to rebuild your board. It's to establish one authoritative definition of what "Deal Value" means in your pipeline, audit your existing records against that definition, and create a lightweight entry standard that prevents the problem recurring.</p>
 <p>Your deal value column should represent one thing: the anticipated closed revenue attributable to this deal in the current contract term, at list price, in your base currency. Everything else — discounts, multi-year projections, currency conversions — should live in separate columns where you control how they're aggregated.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Define your standard in writing before you touch any data.</strong></p>
 <p>Decide: estimated or contracted? Annual or total contract value? List price or net of discount? Write it down. One sentence. Share it with the team before you do anything else.</p>
@@ -129,7 +130,7 @@ footer a:hover{color:var(--primary)}
 <p>Set an automation: when a new item is created and Deal Value is empty, notify the owner. When Contract Term is greater than 1, send a prompt to confirm whether the value is total or annual. Small friction at entry point prevents large cleanup jobs later.</p>
 <p><strong>6. Lock in the standard with a Monday form.</strong></p>
 <p>If your reps create deals via a monday.com form rather than directly on the board, you can enforce required fields and add helper text that defines exactly what to enter. This is the fastest way to drive consistent behavior without a training session.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A professional services firm came to me with a monday.com pipeline showing £1.4m in open deals. Their board looked healthy. Their close rate looked reasonable. But their actual quarterly closes were consistently running 30-35% below forecast.</p>
 <p>We ran a systematic filter audit across their pipeline board:</p>
@@ -141,7 +142,7 @@ footer a:hover{color:var(--primary)}
 <p>Filtered the Currency column for anything other than GBP. Found 6 deals entered in USD at the rate on the day of entry — six months prior. Current conversion moved those values by roughly 8%. Actual misstatement against current rates: £60,000.</p>
 <p>Total pipeline misstatement: £530,000 on a £1.4m board — 38% of their visible pipeline was giving the wrong signal. Once we normalized all values to GBP ARR at list price, the real open pipeline was £870,000. Still a solid number, but one they could actually forecast from.</p>
 <p>The fix took one afternoon of filter work and two hours of data correction across the board. The formula column now handles the normalization automatically for every new deal.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Before you build a new standard or touch any records, you need to know what you're actually dealing with. Pull your board, apply the three filter sequences above — multi-year flags, discount inconsistencies, currency mismatches — and count how many records fall into each category. That number tells you the scope of the problem and where to focus first.</p>
 <p>If that audit sounds like more work than you have time for this week, there's a faster way.</p>

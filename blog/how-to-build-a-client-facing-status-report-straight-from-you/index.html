@@ -51,6 +51,7 @@ a:hover{text-decoration:underline}
 .article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .article-meta span{display:flex;align-items:center;gap:5px}
 .article-divider{height:1px;background:var(--border);margin-bottom:40px}
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
 
 .article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
 .article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
@@ -100,17 +101,17 @@ footer a:hover{color:var(--primary)}
     
 <p>Every Friday afternoon, someone on your team opens a blank Word document and starts copying. Status column: green. Timeline: on track. Owner: Sarah. They paste a screenshot, resize it, add a company logo, write three sentences of context, and send it. The client opens it Monday morning, scrolls for twenty seconds, and replies "thanks." That cycle repeats 52 times a year, per client.</p>
 <p>There's a better way — and it starts with data you already have in monday.com.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Problem</h2>
 <p>The copy-paste status report isn't just inefficient. It's fragile.</p>
 <p>By the time your team pulls data out of monday.com and formats it into a document, the information is already aging. If a blocker gets resolved at 4:45 PM Friday and the report went out at 4:00 PM, your client is reading stale news. If the account manager is out sick, no report goes out at all — because the entire process lives in one person's muscle memory.</p>
 <p>The deeper issue: monday.com already contains everything a client needs to know. Status, timeline, assigned team member, dependencies, blockers — it's all there, updated in real time by the people doing the actual work. The report is just a presentation layer. Yet most teams treat it like a separate project.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>The Solution</h2>
 <p>Stop treating the report as a document you create. Treat it as a view of your board that gets packaged and delivered automatically.</p>
 <p>The goal is a system where your team updates monday.com as they normally would — changing statuses, adjusting timelines, adding notes — and a polished, client-facing report generates itself from that data on a schedule you define. No template-wrangling, no screenshots, no manual formatting.</p>
 <p>This is exactly what DocuAI for monday.com is built for. It reads your board columns, maps them to a document structure you define once, and generates a formatted report — proposal, contract, or status update — whenever you trigger it, whether that's a recurring automation or a manual click.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Step by Step</h2>
 <p><strong>1. Identify which columns belong in a client report.</strong></p>
 <p>Not everything on your board is client-facing. Typically you want: Item name, Status column, Timeline (start and end date), Owner, a Notes or Updates column for context, and a Blockers column if you use one. Strip out internal columns — budget codes, internal priority flags, team-only comments.</p>
@@ -122,16 +123,16 @@ footer a:hover{color:var(--primary)}
 <p>You have two options. A recurring automation ("every Friday at 3 PM, generate report for items in this group") keeps the cadence consistent without anyone remembering to do it. A status-change trigger ("when Status changes to Client Review, generate and send report") is better for milestone-based projects. DocuAI integrates with monday.com automations, so either trigger works natively.</p>
 <p><strong>5. Review the output once, then trust the system.</strong></p>
 <p>The first time you generate a report, sanity-check the layout. After that, the data drives everything. Your job is to keep the board accurate — the document takes care of itself.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>Real Example</h2>
 <p>A digital marketing agency manages 12 client campaigns on a single monday.com board. Every Friday, their account coordinator spent roughly 75 minutes taking board screenshots, pasting them into a Google Doc template, writing campaign summaries from memory, and emailing 12 slightly different versions to 12 clients.</p>
 <p>After mapping their board columns — Campaign Name, Status, Platform, Week's Deliverables, Blockers, Next Actions — to a DocuAI template, they set a recurring automation: every Friday at 2 PM, generate one report per client group and drop it in a monday.com update thread for the account manager to review and send.</p>
 <p>The coordinator now spends about five minutes on Friday reports. The account manager does a thirty-second review, hits send. Clients receive consistent, professionally formatted updates every week — even when the coordinator is out.</p>
-<p>---</p>
+<hr class="md-rule">
 <h2>How to Get Started</h2>
 <p>Open your monday.com board, pick one client project, and ask: if I had to explain the current state of this project to a client right now using only what's on this board, which columns would I point to? That list is your report schema. Document it, then build the template once.</p>
 <p>The most important shift is mental: the report is not a separate deliverable. It's a formatted export of work you're already tracking. Once that clicks, automating it is straightforward.</p>
-<p>---</p>
+<hr class="md-rule">
 <p>Ready to stop copying data into documents? Try DocuAI for monday.com — it generates professional proposals, contracts, and reports from your item data in seconds. <a href="https://agent7d.com/products/docuai/">Get started free</a></p>
   </div>
   <div class="cta-box">
