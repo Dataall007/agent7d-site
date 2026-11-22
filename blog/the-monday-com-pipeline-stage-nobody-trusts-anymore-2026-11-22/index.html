@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The monday.com Pipeline Stage Nobody Trusts Anymore — agent7d Blog</title>
+<meta name="description" content="There's a tell in every sales meeting. Someone pulls up the board, reads out "Negotiation," and before they finish the sentence, two people are already doing ma">
+<meta property="og:title" content="The monday.com Pipeline Stage Nobody Trusts Anymore">
+<meta property="og:description" content="There's a tell in every sales meeting. Someone pulls up the board, reads out "Negotiation," and before they finish the sentence, two people are already doing ma">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → The monday.com Pipeline Stage Nobody Trusts Anymore</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">The monday.com Pipeline Stage Nobody Trusts Anymore</h1>
+  <div class="article-meta">
+    <span>📅 November 22, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>There's a tell in every sales meeting. Someone pulls up the board, reads out "Negotiation," and before they finish the sentence, two people are already doing math in their heads — discounting half those deals because they know what's really in there. When your team mentally re-labels stages before they'll trust a forecast, you don't have a rep problem. You have a stage definition problem.</p>
+<h2>The Problem</h2>
+<p>Stages drift. It happens slowly, so nobody calls it out until the forecast is consistently wrong.</p>
+<p>A "Negotiation" stage that made sense when you wrote it — meaning both sides are actively trading on price and terms — becomes a catch-all. One rep moves a deal there after the first pricing email. Another parks a deal there because it's been in "Proposal Sent" too long and they want it to look like progress. A third has a contract that's signed on their side but waiting for the counter-signature, and they're not sure where else to put it.</p>
+<p>Now your Negotiation stage contains: a prospect who asked what your pricing looked like on a discovery call, a deal that's been quiet for six weeks, and a contract that's essentially closed but hasn't been booked. The weighted pipeline number is meaningless. The forecast call becomes a manual audit disguised as a meeting.</p>
+<p>This doesn't mean your reps are sloppy. It means the stage definition stopped doing its job, and in the absence of a clear boundary, everyone improvised.</p>
+<h2>The Solution</h2>
+<p>Rewrite the stage definition using exit criteria — specific, observable conditions that must be true before a deal can move forward. Not the spirit of the stage. The literal checklist.</p>
+<p>The goal is a definition that two reps, working independently, would apply identically. If two people read the same deal notes and disagree on whether a deal belongs in Negotiation, the definition is still ambiguous.</p>
+<h2>Step by Step</h2>
+<p>Start with the stage that generates the most eye-rolls in your forecast meeting. That's the one to fix first.</p>
+<p><strong>1. Pull every deal currently in that stage.</strong> Don't filter. All of them, open in a view.</p>
+<p><strong>2. For each deal, answer three questions:</strong> What specifically happened to move this deal here? What's the last activity on record? What would have to happen next for this deal to move to the following stage?</p>
+<p><strong>3. Look for the range.</strong> You'll almost certainly find deals that belong in entirely different stages — some that should be earlier, some that are effectively closed. This range is the problem made visible.</p>
+<p><strong>4. Write exit criteria for the stage.</strong> These are the conditions that must be true to enter the stage, and the conditions that must be true to leave it. Keep them observable — something you could verify by reading the deal record or CRM notes.</p>
+<p><strong>5. Update the stage description in monday.com.</strong> Use the Item Description or a pinned note in the board. Make it findable in the place where reps are already working.</p>
+<h2>Real Example</h2>
+<p>Take a Negotiation stage that contains 14 deals. When you compare notes with your team, here's what you find:</p>
+<ul><li>Three deals: prospect asked about pricing in a discovery call. No proposal sent yet.</li>
+<li>Six deals: proposal sent, prospect acknowledged it, some back-and-forth on scope or price.</li>
+<li>Two deals: gone quiet after the proposal, no response in 30-plus days.</li>
+<li>Two deals: verbal agreement reached, contract sent, waiting on counter-signature.</li>
+<li>One deal: fully signed, waiting on finance to process.</li>
+<p></ul></p>
+<p>That's five different situations sharing one stage. A clean definition of Negotiation would look like this: <em>"Mutual agreement that we're working toward a deal. A specific proposal has been reviewed by the prospect. Active conversation about terms is happening."</em> Exit criteria to move forward: <em>signed contract received.</em> Exit criteria to move backward: <em>no prospect contact in 14 days.</em></p>
+<p>Under that definition, the first three deals go back to Proposal Sent or earlier. The quiet deals get flagged for re-engagement. The signed-pending-countersignature deals get a new stage — call it Closing Admin — with its own clear definition. Suddenly the Negotiation stage contains six real deals, and your forecast is worth something.</p>
+<h2>How to Get Started</h2>
+<p>Pick the one stage your team trusts least. Run the comparison exercise above in your next one-on-one or team meeting. Write the exit criteria live, with the people who use the board, so they own the definition rather than receiving it.</p>
+<p>It takes about 45 minutes to fix one stage properly. You can then repeat it for the rest of the pipeline, working from worst to best.</p>
+<p>---</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>Generate documents from monday.com in seconds</h3>
+    <p>DocuAI turns your item data into professional proposals, contracts, and reports — automatically.</p>
+    <a href="https://agent7d.com/products/docuai/" class="btn-primary">Try DocuAI Free →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
