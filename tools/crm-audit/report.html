@@ -231,14 +231,14 @@ function renderReport(data) {
         <div class="lock-icon">🔒</div>
         <div class="lock-cta-title">7 More Quick Wins + Full Report</div>
         <div class="lock-cta-sub">Plus automation gap analysis, 90-day roadmap, and a PDF you can share with your team.</div>
-        <button class="btn-white" onclick="unlockReport()" style="background:var(--primary);color:#fff">Unlock Full Report — $299 →</button>
+        <button class="btn-white" onclick="unlockReport()" style="background:var(--primary);color:#fff">Unlock Full Report — $99 →</button>
       </div>
     </div>
 
     <div class="payment-cta">
       <h2>Unlock Your Complete CRM Transformation Plan</h2>
       <p>The free report shows you what's broken. The full report tells you exactly how to fix it — and how much revenue you'll get back.</p>
-      <button class="btn-white" onclick="unlockReport()">Get Full Report for $299 →</button>
+      <button class="btn-white" onclick="unlockReport()">Get Full Report for $99 →</button>
       <div class="included-list">
         <div class="included-item">✓ 10+ Quick Wins</div>
         <div class="included-item">✓ Automation Gaps</div>
@@ -286,7 +286,7 @@ async function unlockReport() {
     window.location.href = checkoutUrl;
   } catch (err) {
     alert(err.message);
-    btn.textContent = "Unlock Full Report — $299 →";
+    btn.textContent = "Unlock Full Report — $99 →";
     btn.disabled = false;
   }
 }
