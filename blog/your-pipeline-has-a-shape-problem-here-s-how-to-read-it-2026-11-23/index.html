@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Pipeline Has a Shape Problem — Here's How to Read It — agent7d Blog</title>
+<meta name="description" content="A pipeline that shows $800,000 in open deals can still be heading toward a bad quarter. The number isn't the problem. The shape is.">
+<meta property="og:title" content="Your Pipeline Has a Shape Problem — Here's How to Read It">
+<meta property="og:description" content="A pipeline that shows $800,000 in open deals can still be heading toward a bad quarter. The number isn't the problem. The shape is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Your Pipeline Has a Shape Problem — Here's How to Read It</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Your Pipeline Has a Shape Problem — Here's How to Read It</h1>
+  <div class="article-meta">
+    <span>📅 November 23, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>A pipeline that shows $800,000 in open deals can still be heading toward a bad quarter. The number isn't the problem. The shape is.</p>
+<p>If you've ever ended a quarter surprised — decent pipeline going in, weak close rate coming out — there's a good chance your distribution was off and nobody caught it in time. Here's how to read what your monday.com board is actually telling you.</p>
+<h2>The Problem</h2>
+<p>Most sales teams look at total pipeline value. That's one number, and it hides almost everything useful.</p>
+<p>What matters is <em>where</em> that value sits across your stages. A pipeline where 70% of deal value is clustered in "Proposal Sent" and almost nothing is sitting in "Discovery" or early qualification isn't a full pipeline — it's a pipeline with a two-month drought baked in.</p>
+<p>Think about it this way: the deals in Proposal Sent will close or die in the next four to eight weeks. When they're gone, what's behind them? If Discovery is thin and new leads are barely trickling in, you already know what Q+1 looks like. You just haven't admitted it yet.</p>
+<p>The number looked fine. The shape was broken.</p>
+<h2>The Solution</h2>
+<p>Learn to read stage distribution, not just pipeline total. Specifically, you want to look at two things simultaneously: <strong>deal count per stage</strong> and <strong>deal value per stage</strong>. They often tell different stories.</p>
+<p>A healthy pipeline has a recognisable weight to it — more deals and more value at the top (early stages), tapering as you move toward close. Not a perfect funnel, but a rough progression. When that shape inverts, flattens, or piles up in one place, something is structurally wrong.</p>
+<p>This isn't about being pessimistic. It's about having enough lead time to do something about it.</p>
+<h2>Step by Step</h2>
+<p>Here's how to do this manually in monday.com today:</p>
+<p><strong>1. Group your board by stage.</strong> Use the Group By function on your deals board to organise by whatever column represents your pipeline stage.</p>
+<p><strong>2. Add a sum on deal value.</strong> Most boards have a numeric column for deal size. monday.com will show you subtotals per group if you enable the summary row. Write down the value sitting in each stage.</p>
+<p><strong>3. Calculate each stage as a percentage of total.</strong> You don't need a spreadsheet. Just divide each stage total by your overall pipeline value. If Proposal Sent is $560,000 out of $800,000 total, that's 70%. That's your signal.</p>
+<p><strong>4. Look at deal count the same way.</strong> Sometimes value is misleading because one large deal skews a stage. Check whether the count distribution matches the value distribution, or tells a different story.</p>
+<p><strong>5. Flag any stage where nothing has moved in three weeks or more.</strong> Use the Last Updated column or your activity log. A stage with high value and no recent activity isn't a stage — it's a holding pen.</p>
+<p>Do this once and you'll see your pipeline differently. Do it every two weeks and it becomes a management habit.</p>
+<h2>Real Example</h2>
+<p>A five-person sales team is carrying $750,000 in open deals. The board looks healthy. But when they break it down by stage:</p>
+<ul><li>Discovery: $45,000 across 4 deals</li>
+<li>Demo Scheduled: $90,000 across 6 deals</li>
+<li>Proposal Sent: $525,000 across 11 deals</li>
+<li>Negotiation: $90,000 across 3 deals</li>
+<p></ul></p>
+<p>Seventy percent of deal value is in Proposal Sent. Some of those proposals went out five or six weeks ago with no response. The team is following up, but nothing is moving.</p>
+<p>Here's what that means in practice: in eight weeks, those proposals will have converted, stalled out, or gone cold. And there are only $45,000 worth of deals behind them in Discovery. The drought is already written into the board — it just hasn't arrived yet.</p>
+<p>The fix isn't to push harder on the proposals. It's to treat the top of the funnel as an emergency right now, while there's still time to build pipeline for the next cycle.</p>
+<h2>How to Get Started</h2>
+<p>Pull up your monday.com board today and run through the five steps above. It takes twenty minutes and you'll walk away with a clear picture of where your pipeline is actually healthy and where it's quietly decaying.</p>
+<p>If you want to move faster, the CRM Audit Tool does this automatically — it reads your stage distribution, identifies where value is stalling, and gives you a prioritised list of what to fix first.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
