@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stalled Is Not Lost — But It Costs You Either Way — agent7d Blog</title>
+<meta name="description" content="Leaving a dead deal open distorts every number your team relies on. If your pipeline shows $280K in open value and you're making decisions based on that figure,">
+<meta property="og:title" content="Stalled Is Not Lost — But It Costs You Either Way">
+<meta property="og:description" content="Leaving a dead deal open distorts every number your team relies on. If your pipeline shows $280K in open value and you're making decisions based on that figure,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Stalled Is Not Lost — But It Costs You Either Way</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Stalled Is Not Lost — But It Costs You Either Way</h1>
+  <div class="article-meta">
+    <span>📅 November 25, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Leaving a dead deal open distorts every number your team relies on. If your pipeline shows $280K in open value and you're making decisions based on that figure, you need to know how much of it is real. Spoiler: it's probably less than you think.</p>
+<h2>The Problem</h2>
+<p>A stalled deal and a lost deal are not the same thing — but they cause similar damage when left unresolved.</p>
+<p>A lost deal you've marked closed stops affecting your forecast. A stalled deal you've never touched sits in your pipeline indefinitely, inflating your open value, skewing your close-rate math, and giving your team a false sense of coverage. It also wastes attention. Every time someone scans the board, their eye lands on a deal that hasn't moved in 60 days. They either ignore it (bad) or spend five minutes investigating it (also bad, because nothing comes of it).</p>
+<p>The worst version of this is a pipeline that looks healthy on the surface. Say you're carrying $280K in open value across 22 deals. Sounds like a solid quarter. But if $90K of that hasn't had any activity — no note, no stage change, no email logged — in 45 days or more, your real working pipeline is closer to $190K. That's a materially different picture. It changes how aggressively you need to prospect, whether you're on track for the month, and what your team actually needs to focus on.</p>
+<p>The problem isn't that deals go quiet. That happens. The problem is when nobody makes a call.</p>
+<h2>The Solution</h2>
+<p>You need a clear rule for when a stalled deal becomes a dead deal — and you need monday.com to surface those deals automatically so the decision isn't left to memory or manual review.</p>
+<p>The rule itself doesn't need to be complicated. Pick a threshold that fits your average sales cycle. If most of your deals close within 30 days, 21 days of silence is a reasonable trigger. If you're running longer enterprise cycles, maybe it's 45 or 60. The number matters less than the consistency. Once you have a threshold, it applies to everything. No exceptions for "this one might still come back" — that's how zombie deals multiply.</p>
+<p>The automation side is where monday.com earns its keep. You can set a board view that filters for deals where the last activity date exceeds your threshold and the status is still open. That view becomes your weekly dead-deal triage. It doesn't require anyone to remember, and it doesn't require a full board review.</p>
+<h2>Step by Step</h2>
+<p><strong>1. Add a "Last Activity" date column</strong> if you don't already have one. This should update every time a note is added, a stage changes, or a follow-up is logged. If you're using monday's email or activity tracking, this may already be populated.</p>
+<p><strong>2. Set your threshold.</strong> Decide on a number — say, 30 days — and document it. Put it in your team's sales process doc or pin it to the board description. Everyone needs to use the same number.</p>
+<p><strong>3. Create a filtered board view</strong> called something like "Stalled Review." Filter for: Status is not "Won" or "Lost" AND Last Activity is more than 30 days ago. Save it. Share it.</p>
+<p><strong>4. Run a weekly triage.</strong> Every Monday (or whatever cadence fits), one person goes through that view and makes a call on each deal: attempt re-engagement once, or mark it lost. No third option.</p>
+<p><strong>5. Mark it lost with context.</strong> Don't just flip the status. Add a brief note — "No response after three attempts, pricing objection in last call" — before you close it. This preserves the history without cluttering your active pipeline.</p>
+<h2>Real Example</h2>
+<p>A sales manager runs the stalled view for the first time on a team of four reps. The board shows $280K in open value. The filtered view surfaces $90K across nine deals, none of which have had any activity in over 45 days. Three of those deals have no activity logged at all — they were added to the board and never touched again.</p>
+<p>After triage: five are marked lost, three get one re-engagement attempt (two of which go nowhere within the week and are then closed), and one actually responds and re-enters the active pipeline. The working pipeline is now $192K — but it's real, and the team knows exactly where their effort needs to go.</p>
+<h2>How to Get Started</h2>
+<p>Before you can fix it, you need to see it clearly. Pull your board, filter for open deals with no activity in the last 30 days, and add up the value. That number is your starting point.</p>
+<p>If you want to skip the manual work, there's a faster path.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
