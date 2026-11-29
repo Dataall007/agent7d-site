@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarter-End: Which Deals in Your Pipeline Are Real? — agent7d Blog</title>
+<meta name="description" content="Every quarter ends the same way for most sales teams: a pipeline number that felt plausible three weeks ago suddenly looks like fiction. The board wants a forec">
+<meta property="og:title" content="Quarter-End: Which Deals in Your Pipeline Are Real?">
+<meta property="og:description" content="Every quarter ends the same way for most sales teams: a pipeline number that felt plausible three weeks ago suddenly looks like fiction. The board wants a forec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Quarter-End: Which Deals in Your Pipeline Are Real?</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Quarter-End: Which Deals in Your Pipeline Are Real?</h1>
+  <div class="article-meta">
+    <span>📅 November 29, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Every quarter ends the same way for most sales teams: a pipeline number that felt plausible three weeks ago suddenly looks like fiction. The board wants a forecast. You open monday.com. And somewhere between the total at the top and the deals you actually trust, there's a gap you can't quite explain.</p>
+<p>That gap is not a monday.com problem. It's a curation problem. Deals that stalled in week three of last quarter are still sitting in your board, still carrying their full value, still making the number look healthy. Nobody removed them because nobody wanted to be the person who called them dead.</p>
+<p>Here's how to cut through it in one sitting.</p>
+<h2>The Problem</h2>
+<p>Pipeline totals lie at quarter-end for a simple reason: deals get added when they're created, but they rarely get removed when they go quiet. A deal with no activity in 45 days looks identical to one where you spoke to the buyer yesterday. monday.com doesn't distinguish between them by default — both sit in your board, both add to the total, both inflate your forecast.</p>
+<p>The result is a number you can't defend. You can describe it, but you can't stand behind it. When someone asks which deals are closing this quarter, you're making educated guesses rather than reading from a clean source of truth.</p>
+<h2>The Solution</h2>
+<p>The fix is not a new board structure, a new field, or a new process. It's a 20-minute review using three signals you can apply to every open deal right now, using the data already in your board.</p>
+<p><strong>Signal one: recency of real contact.</strong> Not a sent email. An actual two-way exchange — a reply, a call, a meeting. If the last confirmed contact is more than 30 days ago, the deal is a placeholder until proven otherwise.</p>
+<p><strong>Signal two: a named next step with a date.</strong> Not "follow up" in the notes. A specific action — "demo scheduled for 14th," "proposal under review until Friday." If there's no named next step, the deal has no momentum.</p>
+<p><strong>Signal three: an owner who is actively working it.</strong> If the assigned rep has left, gone quiet, or is carrying so many deals that this one hasn't moved, it's not a live deal. It's an orphan.</p>
+<p>A deal that fails all three signals is not in your pipeline. It's in your history.</p>
+<h2>Step by Step</h2>
+<p>Open your monday.com sales board. Filter to open deals. Work through each one and ask the three questions above. You don't need to add columns — use the existing activity log and the update thread to verify contact recency. Use the item's notes or subitems to check for a next step. Check the assignee column for owner clarity.</p>
+<p>As you go, sort deals into two buckets: <strong>live</strong> (passes at least two of the three signals) and <strong>review</strong> (fails two or more). Don't delete anything yet. Move the review bucket to a separate group — call it "Requires Validation" — and strip it from your forecast view.</p>
+<p>What's left is your real pipeline.</p>
+<h2>Real Example</h2>
+<p>Say you're looking at 12 open deals worth $340,000 in total. After running the three-signal check, you find: four deals have had no two-way contact in over six weeks; two have no next step and the notes haven't been touched in a month; one is assigned to a rep who left the company. That's seven deals you can't defend.</p>
+<p>The remaining five deals — worth $190,000 — have recent contact, named next steps, and active owners. That's the number you bring to the forecast conversation. It's lower than $340,000. It's also real.</p>
+<p>The $150,000 difference doesn't disappear — you park it in the validation group and work through it systematically. Some will come back. Most won't. Either way, you're not building a quarter on wishful thinking.</p>
+<h2>How to Get Started</h2>
+<p>Do the manual pass described above. It costs 20 minutes and you'll have a cleaner forecast before your next pipeline review.</p>
+<p>If you want to skip the row-by-row work, the CRM Audit Tool does the same scan across your entire monday.com board automatically — checking field completeness, owner coverage, and deal activity — and shows you exactly where the stalled revenue is sitting. The free report gives you enough to act on immediately.</p>
+<hr class="md-rule">
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
