@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deals That Age Quietly: Spotting Stage Drift in monday.com — agent7d Blog</title>
+<meta name="description" content="Some deals don't die loudly. There's no lost email, no "going with a competitor" call, no clear moment of failure. They just sit there — week after week, stage ">
+<meta property="og:title" content="Deals That Age Quietly: Spotting Stage Drift in monday.com">
+<meta property="og:description" content="Some deals don't die loudly. There's no lost email, no "going with a competitor" call, no clear moment of failure. They just sit there — week after week, stage ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Deals That Age Quietly: Spotting Stage Drift in monday.com</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Deals That Age Quietly: Spotting Stage Drift in monday.com</h1>
+  <div class="article-meta">
+    <span>📅 December 3, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Some deals don't die loudly. There's no lost email, no "going with a competitor" call, no clear moment of failure. They just sit there — week after week, stage unchanged — until one day you're looking at a discovery-stage deal that's somehow 11 weeks old and nobody can explain why it's still open.</p>
+<p>That's stage drift. And it's one of the more expensive things hiding in a monday.com pipeline right now.</p>
+<h2>The Problem</h2>
+<p>Stage drift is different from a formal stall. A stall has a cause you can name: the champion left, budget got frozen, legal is slow. Stage drift is what happens before you even ask the question. The deal just... keeps aging. It never got disqualified. It never got advanced. It got buried under fresher activity and nobody reviewed it this week, or last week, or the week before.</p>
+<p>The reason it's hard to catch is that monday.com boards are usually sorted by most recent activity, assigned owner, or close date — not by how long something has been in its current stage. So the oldest, stalest deals naturally sink to the bottom, below seven or eight deals that look more alive because someone updated them last Tuesday.</p>
+<p>The pipeline looks populated. The revenue looks committed. But a meaningful chunk of that value is in deals that have quietly stopped moving.</p>
+<h2>The Solution</h2>
+<p>The fix is simpler than most people think. You don't need a new board or a custom automation. You need to make deal age visible — specifically, age-in-stage, not just age-in-pipeline.</p>
+<p>A deal that entered your pipeline 11 weeks ago but moved to Proposal last week is not the same problem as a deal that entered Discovery 11 weeks ago and has never moved. Both are "old." Only one is drifting.</p>
+<p>The discipline is to look at each stage separately and define what "too long" looks like for that stage in your business. Discovery should move faster than negotiation. A deal stuck in Discovery for three weeks is a different conversation than a deal stuck in Negotiation for three weeks. Stage context matters.</p>
+<h2>Step by Step</h2>
+<p><strong>1. Add a "Stage Entry Date" column to your pipeline board.</strong></p>
+<p>Whenever a deal moves to a new stage, log the date. This can be a date column you update manually, or you can use monday.com's column change automations to set it. Either way, you want a date that resets on stage movement — not the deal creation date.</p>
+<p><strong>2. Add a formula column to calculate days-in-stage.</strong></p>
+<p>monday.com's formula column supports <code>TODAY()</code> minus a date column. The result is a number. Call it "Days in Stage."</p>
+<p><strong>3. Set a conditional coloring rule per stage.</strong></p>
+<p>In Discovery, flag anything over 14 days. In Proposal, maybe 21. In Negotiation, 30. These thresholds are yours to define — the point is to make drift visible at a glance without manually reviewing every row.</p>
+<p><strong>4. Build a saved filter: "Days in Stage over [threshold] AND stage is [X]."</strong></p>
+<p>Review this filter in your weekly pipeline meeting. Not the whole board — just the drifters.</p>
+<h2>Real Example</h2>
+<p>Say you have a discovery-stage deal worth $18,000. It was created 11 weeks ago. There are four activity log entries — an intro call, a follow-up email, a note about "re-engaging in Q2," and a task that never got completed. The stage hasn't moved once.</p>
+<p>Right now, that deal is sitting below seven fresher deals. It shows up in your pipeline total. It's contributing to a close-rate projection. But nobody has looked at it in a focused way in over a month.</p>
+<p>The manager conversation that aging data should trigger isn't "why hasn't this closed?" — it's "do we still believe this is a real deal, and if yes, what specifically happens this week to move it?" If nobody can answer that, the deal should be snoozed, disqualified, or handed off. Keeping it open as a placeholder just inflates the number and trains your team to trust the pipeline less.</p>
+<h2>How to Get Started</h2>
+<p>The manual setup above works. It takes about an hour to implement properly across a live board.</p>
+<p>If you want to skip straight to knowing which deals need attention — without touching your column setup — the CRM Audit Tool scans your monday.com pipeline and flags deals with no update in 30 or more days as an immediate starting point. It gives you a prioritized list rather than a board you have to re-sort yourself.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
