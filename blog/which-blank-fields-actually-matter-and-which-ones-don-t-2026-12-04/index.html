@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Blank Fields Actually Matter — and Which Ones Don't — agent7d Blog</title>
+<meta name="description" content="There is a certain kind of team meeting where someone pulls up the monday.com board, starts talking through the pipeline, and within five minutes hits a deal wi">
+<meta property="og:title" content="Which Blank Fields Actually Matter — and Which Ones Don't">
+<meta property="og:description" content="There is a certain kind of team meeting where someone pulls up the monday.com board, starts talking through the pipeline, and within five minutes hits a deal wi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Which Blank Fields Actually Matter — and Which Ones Don't</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Which Blank Fields Actually Matter — and Which Ones Don't</h1>
+  <div class="article-meta">
+    <span>📅 December 4, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>There is a certain kind of team meeting where someone pulls up the monday.com board, starts talking through the pipeline, and within five minutes hits a deal with no value, no owner, and no close date. The forecast falls apart. The meeting turns into a data-cleanup conversation instead of a sales conversation. Sound familiar?</p>
+<p>The reflex response is usually a "fill everything in" campaign. Someone sends a Slack message, maybe adds a required-field rule, and for a week or two the board looks tidier. Then it drifts back. The reason these campaigns fail is that they treat all blank fields as equal, and they are not.</p>
+<h2>The Problem</h2>
+<p>Most monday.com CRM boards accumulate columns over time — someone adds an industry tag, a lead source dropdown, a custom field for a campaign name. These fields looked useful when they were created. Some of them are. But when your board has twenty columns and your team is moving fast, they will fill in the ones that feel easy and skip the ones that require a real answer.</p>
+<p>The dangerous outcome is a board that looks complete. If you check field completeness across the whole board, you might hit 70-something percent and feel reasonably good about it. But that number tells you nothing if the completeness is concentrated in fields that do not drive any actual decision.</p>
+<p>A team can have every industry tag filled in and zero deal values entered. The industry tags help no one run a forecast. The missing deal values mean your pipeline number is fiction.</p>
+<h2>The Solution</h2>
+<p>Draw a hard line between fields that change a decision and fields that describe a deal.</p>
+<p>The fields that change a decision are, at minimum: deal value, owner, expected close date, current stage, and next action or next step. If any one of those is blank on a live deal, something downstream breaks — a forecast, a handoff, a follow-up, a prioritisation call.</p>
+<p>Everything else — lead source, industry, company size, referral name, campaign tag — is descriptive. Useful for analysis when you have enough clean data to analyse, but not load-bearing. A blank lead source field will not cause a deal to slip. A blank close date will.</p>
+<p>This distinction matters because it tells you where to focus the fix.</p>
+<h2>Step by Step</h2>
+<p>You do not need a data project for this. Here is how to do it inside monday.com in under an hour.</p>
+<p>Filter your board to show only open deals. Export to Excel or open the board in a spreadsheet view. Count how many rows are missing a value in each of your five load-bearing fields. Do not touch the descriptive fields yet.</p>
+<p>Sort by deal value descending. For the top twenty deals by value — or all of them if your pipeline is small — go through each one and fill in the five fields from memory, your email history, or a quick message to the rep. This should take thirty to forty minutes.</p>
+<p>Then, and only then, look at which descriptive fields have poor completion. If a field is under fifty percent complete and nobody has used it in a report in the last quarter, consider hiding or deleting it. Fewer columns makes future compliance easier.</p>
+<h2>Real Example</h2>
+<p>A ten-person SaaS team audited their monday.com board and found 73% field completeness across all columns. That felt acceptable. When they broke it down, industry tag was at 100% — the sales team had always filled it in because it appeared early in the form. Deal value was at 0%. Owner was at 12%. These two fields were the inputs to their weekly forecast, and both were essentially empty.</p>
+<p>The industry tag data was sitting there perfectly clean, completely useless for running the business. The forecast had been built on guesswork every week without anyone quite realising why it always felt unreliable.</p>
+<p>They spent forty minutes filling in deal values and assigning owners to open deals. The next weekly forecast was the first one in months that the founder trusted enough to make a hiring decision against.</p>
+<h2>How to Get Started</h2>
+<p>If you want to get a read on your own board before spending time on a manual audit, the CRM Audit Tool will scan your monday.com pipeline and show you where your completeness gaps actually sit — not an average across all columns, but a breakdown that surfaces which missing fields are likely costing you visibility on real revenue.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
