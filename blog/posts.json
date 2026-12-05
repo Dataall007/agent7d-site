@@ -1,5 +1,19 @@
 [
   {
+    "slug": "before-you-migrate-the-monday-com-crm-cleanup-that-actually-matters-2026-12-05",
+    "title": "Before You Migrate: The monday.com CRM Cleanup That Actually Matters",
+    "excerpt": "Most teams treat a CRM migration like a move to a new apartment — they pack everything, haul it over, and figure out what to throw away once they're settled. Th",
+    "category": "monday.com",
+    "tags": [
+      "monday"
+    ],
+    "product": "crm-audit",
+    "angle": "pre-migration",
+    "date": "2026-12-05",
+    "dateStr": "December 5, 2026",
+    "readTime": "5 min read"
+  },
+  {
     "slug": "which-blank-fields-actually-matter-and-which-ones-don-t-2026-12-04",
     "title": "Which Blank Fields Actually Matter — and Which Ones Don't",
     "excerpt": "There is a certain kind of team meeting where someone pulls up the monday.com board, starts talking through the pipeline, and within five minutes hits a deal wi",
