@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whose Deal Is This? Spotting Unowned Records in monday.com — agent7d Blog</title>
+<meta name="description" content="Unowned deals in monday.com don't announce themselves. They sit in your pipeline looking like any other item — a company name, a deal value, a stage — until som">
+<meta property="og:title" content="Whose Deal Is This? Spotting Unowned Records in monday.com">
+<meta property="og:description" content="Unowned deals in monday.com don't announce themselves. They sit in your pipeline looking like any other item — a company name, a deal value, a stage — until som">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Whose Deal Is This? Spotting Unowned Records in monday.com</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Whose Deal Is This? Spotting Unowned Records in monday.com</h1>
+  <div class="article-meta">
+    <span>📅 December 11, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Unowned deals in monday.com don't announce themselves. They sit in your pipeline looking like any other item — a company name, a deal value, a stage — until someone realizes nobody has spoken to that prospect in four months.</p>
+<p>This is one of the quieter ways revenue leaks. Not dramatic, not obvious, just a slow accumulation of records that belong to nobody and therefore get worked by nobody.</p>
+<p>Here's how to fix it without turning it into a project.</p>
+<h2>The Problem</h2>
+<p>Deals lose their owner in monday.com in three recognizable ways.</p>
+<p><strong>Someone leaves the company.</strong> Their monday.com user gets deactivated, and every item assigned to them either goes blank or holds a ghost reference to an account that no longer exists. The pipeline looks populated. It isn't being worked.</p>
+<p><strong>A handoff happens verbally but not in the board.</strong> One rep passes a deal to another during a call or a Slack message. The board never gets updated. The original owner stops watching it because they think it's been handed off. The new owner never formally picks it up. The deal drifts.</p>
+<p><strong>An item gets created without an owner in the first place.</strong> Someone imports a list, duplicates an item, or creates a lead directly from a form. The owner column gets skipped. That record starts aging from day one with nobody accountable for it.</p>
+<h2>The Solution</h2>
+<p>The core fix is a saved filter. In any monday.com board, you can filter by the owner column — whatever you've named it, typically "Owner," "Assigned To," or "Account Executive" — and set the condition to "is empty." Save that view. Call it "Unowned Deals."</p>
+<p>That view now shows you every record with no assigned owner, in real time, every time you open it. No manual audit, no export to a spreadsheet, no cross-referencing a team list.</p>
+<p>Once you can see unowned deals as a group, the reassignment process becomes mechanical instead of political.</p>
+<h2>Step by Step</h2>
+<p><strong>1. Build the filter.</strong> Go to your deals board, open the filter menu, select your owner column, and set it to "is empty." If you use multiple people columns (say, one for AE and one for SDR), filter on the one that drives accountability for active follow-up.</p>
+<p><strong>2. Save the view.</strong> Name it "Unowned Deals" and pin it. If you're a manager, share it with whoever runs your weekly pipeline review.</p>
+<p><strong>3. Triage by deal value and last activity.</strong> Sort the filtered view by deal value descending, then check the last activity column or the most recent update. Deals with high value and recent activity from the prospect side are your priority. Deals with no activity in 90-plus days are a separate conversation — they may need re-qualification before you assign them.</p>
+<p><strong>4. Assign by territory or segment, not by availability.</strong> Don't just hand everything to whoever has capacity this week. Assign by the logic your team already uses — geography, company size, industry vertical. That way the reassignment doesn't require revisiting when someone else gets busy.</p>
+<p><strong>5. Leave an update note on each item when you assign it.</strong> One sentence: who it's going to and why. This creates an audit trail and makes the new owner's context clear.</p>
+<h2>Real Example</h2>
+<p>A sales manager at a 30-person SaaS company did this audit in May. One of her reps had left in March. By the time anyone looked carefully, that rep's name still appeared on 11 open deals on the board — the account was deactivated, so the owner column showed blank on export but appeared to show a name in the UI.</p>
+<p>Two of those deals had live contacts who had replied to emails in April. Nobody had seen the replies because nobody was monitoring that rep's activity. One contact had moved on and signed with a competitor. The other was still open to a conversation.</p>
+<p>That second deal was worth $12,000. It closed two weeks after the manager reassigned it and someone actually picked up the thread.</p>
+<p>The other nine deals required re-qualification. Five turned out to be genuinely dead. Four went into active sequences under new owners.</p>
+<h2>How to Get Started</h2>
+<p>Open your deals board today, apply the empty-owner filter, and look at the number. That number is your starting point. If it's zero, your process is working. If it's more than a handful, you have a known gap you can close this week without a tool, a project, or a team meeting.</p>
+<p>For the future, the simplest prevention is a board automation: when a new item is created and the owner column is empty after one hour, notify the pipeline owner to assign it. Monday.com's native automations can handle this in about two minutes to set up.</p>
+<hr class="md-rule">
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
