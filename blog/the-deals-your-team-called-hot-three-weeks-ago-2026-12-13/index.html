@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Deals Your Team Called Hot — Three Weeks Ago — agent7d Blog</title>
+<meta name="description" content="You have deals in your pipeline right now that someone, at some point, flagged as high-priority. They are still sitting there, still marked hot, still counted i">
+<meta property="og:title" content="The Deals Your Team Called Hot — Three Weeks Ago">
+<meta property="og:description" content="You have deals in your pipeline right now that someone, at some point, flagged as high-priority. They are still sitting there, still marked hot, still counted i">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → The Deals Your Team Called Hot — Three Weeks Ago</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">The Deals Your Team Called Hot — Three Weeks Ago</h1>
+  <div class="article-meta">
+    <span>📅 December 13, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>You have deals in your pipeline right now that someone, at some point, flagged as high-priority. They are still sitting there, still marked hot, still counted in your forecast. And nobody has touched them in weeks.</p>
+<p>This is not a discipline problem. It is a visibility problem. And it costs you quarters.</p>
+<h2>The Problem</h2>
+<p>Here is how it usually goes. Week two of the quarter, your rep closes a discovery call with a well-qualified prospect. Budget confirmed, timeline tight, decision-maker in the room. They mark it high-priority in monday.com, move it to Proposal stage, and everyone feels good about it at the next pipeline review.</p>
+<p>By week six, that deal has not moved. No stage change. No logged call or email. No internal note. The close date has quietly slipped past without anyone updating it. But it is still sitting in your forecast, still flagged as a priority, still inflating your pipeline number.</p>
+<p>Meanwhile, your team is spending energy on outbound and new opps, because on the surface, pipeline looks healthy. The number looks fine. The problem is invisible.</p>
+<p>This is how quarters get missed. Not because deals are lost — because deals go quiet and nobody catches them in time to do anything about it.</p>
+<h2>The Solution</h2>
+<p>The fix is not a new process or a new field in your CRM. It is a habit of looking at the right thing: last activity date, cross-referenced with deal priority and stage.</p>
+<p>Any deal marked high-priority that has seen no logged activity — no call, no email, no stage movement, no note — in 30 days or more should be treated as a stalled deal until proven otherwise. That is your trigger. Not gut feel, not rep confidence, not how well the discovery call went.</p>
+<p>Thirty days of silence on a hot deal is a signal. It means either the deal is dead and nobody updated the board, the rep is stuck and has not escalated, or the prospect went dark and nobody has a re-engagement plan. All three of those outcomes need your attention before the quarter closes, not after.</p>
+<h2>Step by Step</h2>
+<p>Here is how to surface these deals in monday.com without building anything complicated.</p>
+<p>Open your CRM board. Use the Filter function to isolate deals where Priority is set to High and Stage is anything between Proposal and Negotiation — the stages where deals should be moving, not waiting.</p>
+<p>Now sort by Last Activity Date, oldest first. If you do not have a Last Activity Date column, use the last time the item was updated as a proxy — it is imperfect but workable.</p>
+<p>Any deal that has not been touched in 30 or more days gets flagged. Create a manual status label called "Needs Review" or pull those items into a separate group. Work through them one by one with the rep. The question is simple: what is the actual next step, and when does it happen?</p>
+<p>Do this weekly for the last six weeks of a quarter. It takes under 30 minutes if your board is reasonably clean.</p>
+<h2>Real Example</h2>
+<p>Say you have a deal worth $18,000 sitting in Proposal stage, marked high-priority, with a close date of end of quarter. The rep sent the proposal in week two. It is now week six. No follow-up logged, no call recorded, no stage update, no note from the prospect.</p>
+<p>That $18,000 is in your forecast. Your sales manager referenced it in the board meeting. But the prospect has not responded to the proposal in four weeks, and nobody flagged it because the board still looks fine.</p>
+<p>You find this in your 30-minute review. You ask the rep. Turns out the prospect's budget got frozen mid-quarter and the rep was not sure how to handle it. You get on a call together, reframe the conversation around a smaller initial scope, and keep the relationship alive for next quarter.</p>
+<p>That is not a heroic save. That is what happens when you look at the right data before it is too late.</p>
+<h2>How to Get Started</h2>
+<p>Do the manual pass this week. Filter your board, sort by last activity, flag anything high-priority and untouched for 30 days or more. That is your starting point.</p>
+<p>If you want to skip the manual work and get a full picture at once — including an estimate of how much revenue is sitting in stalled deals across your entire board — there is a faster path.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
