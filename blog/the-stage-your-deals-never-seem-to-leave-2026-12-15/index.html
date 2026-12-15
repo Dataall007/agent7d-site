@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stage Your Deals Never Seem to Leave — agent7d Blog</title>
+<meta name="description" content="Every pipeline has one. You scroll through the board on a Monday morning and the same stage is packed — fifteen, twenty deals sitting there — while the stages o">
+<meta property="og:title" content="The Stage Your Deals Never Seem to Leave">
+<meta property="og:description" content="Every pipeline has one. You scroll through the board on a Monday morning and the same stage is packed — fifteen, twenty deals sitting there — while the stages o">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → The Stage Your Deals Never Seem to Leave</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">The Stage Your Deals Never Seem to Leave</h1>
+  <div class="article-meta">
+    <span>📅 December 15, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Every pipeline has one. You scroll through the board on a Monday morning and the same stage is packed — fifteen, twenty deals sitting there — while the stages on either side look almost empty. Your first instinct is that the team is busy closing. Your second instinct, usually right, is that something is stuck.</p>
+<p>Before you start pressuring reps or reshuffling forecasts, it's worth asking a sharper question: is this a bottleneck, or is this a filing problem?</p>
+<h2>The Problem</h2>
+<p>A stage that accumulates deals over time is telling you one of three things. First, there's a genuine blockage — something in the real world is slowing deals down at this point (legal review, budget approval, a champion who went quiet). Second, the stage definition is loose enough that reps use it to mean different things, so deals arrive there at completely different moments in the sale. Third, the exit criteria are either missing or ignored, so reps leave deals in the stage long after the trigger to move them has already happened.</p>
+<p>All three produce the same visual: a crowded stage. But the fix for each one is completely different, and treating a definition problem like a blockage — adding more follow-up pressure, escalating to management — makes things worse, not better.</p>
+<h2>The Solution</h2>
+<p>The diagnostic is straightforward. You need to separate deals that are actively in motion at that stage from deals that have simply been parked there and forgotten. Then you need to check whether the reps who put deals into that stage agree on what it actually means.</p>
+<p>Take "Negotiation" as a concrete case. On a lot of teams, one rep enters Negotiation after a verbal yes on price, another after a signed term sheet, a third whenever commercial terms come up in a call — even on the first call. The stage looks permanently congested, but you don't have a negotiation problem. You have a vocabulary problem. Five deals in that stage might represent five completely different moments in five completely different sales cycles.</p>
+<p>Once you separate the motion question from the definition question, the path forward is clear: either sharpen the definition so the stage means one thing to everyone, write exit criteria that make moving a deal forward automatic rather than a judgment call, or accept that you have a real blockage and work it like one.</p>
+<h2>Step by Step</h2>
+<p>Start with the stage that concerns you. Pull every deal sitting in it and look at the last activity date. Any deal with no activity in the last two to three weeks deserves a manual look — not a bulk email, an actual look at the notes and the contact history.</p>
+<p>Next, ask two or three reps independently: "What has to be true before you move a deal into this stage?" Write down their answers verbatim. If they don't match, you have a definition problem. If they do match, look at what has to be true to move <em>out</em> of the stage. If nobody can answer that cleanly, you have an exit-criteria problem.</p>
+<p>In monday.com, you can do a rough version of this without building a custom report. Filter the board by stage, sort by last activity, and add a date column if you don't have one. You're looking for deals that haven't moved and haven't been touched. That list is your working document.</p>
+<h2>Real Example</h2>
+<p>A five-person sales team at a software reseller noticed their Negotiation stage never seemed to clear. Deals went in, deals occasionally closed, but the count never dropped below twelve. When the sales manager asked each rep when they moved a deal to Negotiation, the answers ranged from "after they ask about pricing" to "after legal has seen the contract." One rep was moving deals in thirty days earlier than another.</p>
+<p>The fix wasn't a new process. It was a single sentence added to the stage definition: "Negotiation starts when a commercial proposal has been sent and the prospect has responded with a specific objection or counter." Two reps immediately moved eight deals back to the previous stage. The Negotiation count dropped to four — which turned out to be the actual number of deals in active commercial discussion.</p>
+<h2>How to Get Started</h2>
+<p>The manual check above will get you moving. If you want to do it across your whole pipeline at once — not just one stage — without building filters and pivot tables yourself, the faster path is a full audit.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
