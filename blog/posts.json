@@ -1,5 +1,19 @@
 [
   {
+    "slug": "contacts-with-no-company-the-crm-link-nobody-fixed-2026-12-16",
+    "title": "Contacts With No Company: The CRM Link Nobody Fixed",
+    "excerpt": "There is a category of CRM problem that never shows up in a dashboard. No red flag, no alert, no broken workflow. The data just sits there, technically complete",
+    "category": "monday.com",
+    "tags": [
+      "monday"
+    ],
+    "product": "crm-audit",
+    "angle": "data-completeness",
+    "date": "2026-12-16",
+    "dateStr": "December 16, 2026",
+    "readTime": "5 min read"
+  },
+  {
     "slug": "the-stage-your-deals-never-seem-to-leave-2026-12-15",
     "title": "The Stage Your Deals Never Seem to Leave",
     "excerpt": "Every pipeline has one. You scroll through the board on a Monday morning and the same stage is packed — fifteen, twenty deals sitting there — while the stages o",
