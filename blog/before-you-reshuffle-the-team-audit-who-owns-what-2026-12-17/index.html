@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before You Reshuffle the Team, Audit Who Owns What — agent7d Blog</title>
+<meta name="description" content="You're about to restructure the sales team. Maybe it's two regional pods, maybe it's a territory split, maybe someone left and you're absorbing their book. The ">
+<meta property="og:title" content="Before You Reshuffle the Team, Audit Who Owns What">
+<meta property="og:description" content="You're about to restructure the sales team. Maybe it's two regional pods, maybe it's a territory split, maybe someone left and you're absorbing their book. The ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Before You Reshuffle the Team, Audit Who Owns What</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Before You Reshuffle the Team, Audit Who Owns What</h1>
+  <div class="article-meta">
+    <span>📅 December 17, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>You're about to restructure the sales team. Maybe it's two regional pods, maybe it's a territory split, maybe someone left and you're absorbing their book. The org chart is sorted. The new routing rules are ready. And then you go live — and within two weeks you're fielding complaints that deals are falling through the cracks.</p>
+<p>They were already falling through the cracks. You just made it official.</p>
+<p>The restructure didn't create the problem. It revealed it. And if you don't do a clean ownership audit before the change goes live, you're not building on solid ground — you're just moving rubble into new piles.</p>
+<h2>The Problem</h2>
+<p>Ownership gaps accumulate quietly. A rep leaves mid-quarter and their deals get technically reassigned to a manager as a placeholder. A deal comes in through a web form and nobody claims it. Two reps both touch a prospect and the record ends up owned by whoever happened to be logged in. None of this is dramatic. It just sits there.</p>
+<p>Then you announce a restructure. Everyone focuses on the future-state — who owns which territory, who reports to whom. Nobody goes back and asks: what's the current state of the pipeline we're handing over?</p>
+<p>The answer, almost always, is messier than expected.</p>
+<p>There's a second wave that comes specifically from the transition itself. When you change ownership rules in monday.com — reassigning boards, updating automations, moving deals between workspaces — records that were already borderline unowned become fully unowned. The automation that was supposed to notify the rep? It's now pointing at a column that's been renamed. The deal moves to the new board. Nobody follows it.</p>
+<h2>The Solution</h2>
+<p>Do the audit before you do the reshuffle. Not after.</p>
+<p>The goal is simple: know exactly which deals currently have no owner, which have a nominal owner who is no longer in the right role (or no longer at the company), and which are assigned to someone but show no activity — meaning the assignment is there in name only.</p>
+<p>That last category is the one people miss. A deal assigned to Sarah, who left three months ago and whose account is deactivated, is functionally unowned. So is a deal assigned to a rep who's been moved to a different segment and hasn't touched it since.</p>
+<h2>Step by Step</h2>
+<p>Start with a filter in your monday.com CRM board. Filter for the owner/assignee column and look for blanks. That's your first list.</p>
+<p>Then pull a list of every owner who is no longer active — departed reps, contractors, anyone whose role has changed. Cross-reference that against open deals. Any open deal owned by someone outside your current selling team is a problem.</p>
+<p>Third: sort by last activity. Any open deal with no update in 30 days or more — regardless of who owns it — needs a human decision before the new structure goes live. Is it still live? Is the prospect gone? Is it a real pipeline number or a phantom?</p>
+<p>Do this for every board, every pipeline stage. It takes longer than you want it to. Do it anyway.</p>
+<p>Once you have the list, assign ownership in bulk where you can. monday.com lets you update multiple records at once. Use it. Don't schedule a 90-minute triage meeting. Make the calls yourself, then update the records, then brief the reps.</p>
+<h2>Real Example</h2>
+<p>A team of eight reps restructured into two regional pods. The transition took about three weeks from announcement to go-live. When they ran an ownership check the week before launch, they found seventeen deals with no assigned owner — all of them because the previous rep had left mid-quarter and the records had been moved to a holding board that nobody was actively monitoring.</p>
+<p>Three of those seventeen deals had prospects who had replied to outreach. The replies had gone to an empty inbox. By the time someone picked them up, two had already signed with a competitor.</p>
+<p>The revenue wasn't lost in the restructure. It was lost in the gap between the rep leaving and anyone noticing the records were sitting idle.</p>
+<h2>How to Get Started</h2>
+<p>If your pipeline is large enough that the manual filter approach feels unwieldy — or if you want to understand not just who owns what, but which deals across the board have gone quiet — a structured audit gives you a faster starting point.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
