@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage Drift Costs More Than a Lost Deal — Here's Why — agent7d Blog</title>
+<meta name="description" content="Deals that age quietly inside a stage don't show up as problems until it's too late. By the time you notice, the quarter is half gone and the pipeline you thoug">
+<meta property="og:title" content="Stage Drift Costs More Than a Lost Deal — Here's Why">
+<meta property="og:description" content="Deals that age quietly inside a stage don't show up as problems until it's too late. By the time you notice, the quarter is half gone and the pipeline you thoug">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → Stage Drift Costs More Than a Lost Deal — Here's Why</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">Stage Drift Costs More Than a Lost Deal — Here's Why</h1>
+  <div class="article-meta">
+    <span>📅 December 21, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Deals that age quietly inside a stage don't show up as problems until it's too late. By the time you notice, the quarter is half gone and the pipeline you thought was solid has holes in it.</p>
+<p>This post is about stage drift — what it is, why monday.com makes it easy to miss, and what to do about it before it distorts your forecast.</p>
+<h2>The Problem</h2>
+<p>Stage drift is what happens when a deal stops moving but stays open. It's not a lost deal — it's a deal that looks alive because someone updated the notes last week, or because the close date hasn't technically passed yet. The stage hasn't changed. The deal just… sits.</p>
+<p>This matters because pipeline reviews tend to focus on what's new — new deals added, recent activity, upcoming close dates. Deals that have been in "Proposal Sent" for 47 days with three logged updates but zero stage movement don't trigger any alerts. They sit in the mid-section of your board looking like progress.</p>
+<p>The real cost isn't just one deal going quiet. It's that drifting deals inflate your pipeline number. If you're carrying $180,000 in open opportunities and $60,000 of that is deals that haven't moved in six weeks, your actual working pipeline is $120,000. The forecast built on $180,000 is wrong before you've started.</p>
+<h2>The Solution</h2>
+<p>The fix isn't complicated, but it requires honesty about what "active" actually means. A deal is active when the stage is moving — not when someone logs a call or sends a follow-up email. Activity and momentum are not the same thing.</p>
+<p>What you need is a way to separate deals by time-in-stage, not by last-touched date. Once you can see that, you can make a real decision: advance it, kill it, or put it on explicit hold. Any of those is better than letting it drift.</p>
+<h2>Step by Step</h2>
+<p>Here's how to run this manually on your monday.com board, without buying anything:</p>
+<li><strong>Add a "Stage Entry Date" column.</strong> For every deal that moves into a new stage, log the date. If you don't have this yet, start now for new deals and backfill what you can.</li>
+<li><strong>Sort by that column, oldest first.</strong> Look at anything that's been in the same stage for longer than your typical sales cycle suggests is healthy. You'll know what that number is for your business.</li>
+<li><strong>Filter to deals above a threshold value.</strong> Don't start with $2,000 deals. Start with the ones that, if stalled, would actually hurt your number.</li>
+<li><strong>For each deal, ask one question:</strong> Has the buyer taken a meaningful action since this deal entered this stage? Not "did we email them" — did they respond, attend a meeting, request something?</li>
+<li><strong>Decide and act.</strong> Move it forward, mark it lost, or flag it as "on hold" with a reactivation date. The board should reflect reality.</li>
+<h2>Real Example</h2>
+<p>Say you have a deal sitting in Proposal for 47 days. The rep has logged three updates — two call attempts and one email sent. The deal is worth $12,000. It shows up in your pipeline at full value.</p>
+<p>That deal is not worth $12,000 right now. It might be worth $0. The buyer hasn't responded in seven weeks. But because there's been activity and the stage looks like a mid-funnel stage, it doesn't feel lost. It feels like follow-up.</p>
+<p>Multiply that by eight deals across your board — different reps, different stages, different sizes — and you have a pipeline number that's quietly overstated by a material amount. When those deals eventually get marked lost in the same week, it looks like a bad month. It was actually a bad practice that accumulated for two months.</p>
+<h2>How to Get Started</h2>
+<p>Start with your board today. Pull every deal that's been in its current stage for more than three weeks and hasn't had buyer-side activity. That list is your stage drift exposure. Work through it before the next pipeline review, not during it.</p>
+<p>If you want to skip the manual audit and see the picture faster, the CRM Audit Tool scans your monday.com pipeline and does this work for you — flagging stalled deals, estimating the revenue tied up in them, and identifying where the drift is concentrated.</p>
+<hr class="md-rule">
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
