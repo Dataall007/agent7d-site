@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Ops Person? Here Is the CRM Routine That Still Works — agent7d Blog</title>
+<meta name="description" content="Most small sales teams don't skip CRM hygiene because they're lazy. They skip it because there's no one whose job it is, the board has accumulated 22 fields nob">
+<meta property="og:title" content="No Ops Person? Here Is the CRM Routine That Still Works">
+<meta property="og:description" content="Most small sales teams don't skip CRM hygiene because they're lazy. They skip it because there's no one whose job it is, the board has accumulated 22 fields nob">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → No Ops Person? Here Is the CRM Routine That Still Works</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">No Ops Person? Here Is the CRM Routine That Still Works</h1>
+  <div class="article-meta">
+    <span>📅 December 26, 2026</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Most small sales teams don't skip CRM hygiene because they're lazy. They skip it because there's no one whose job it is, the board has accumulated 22 fields nobody fills in, and the last time someone tried to clean it up it took half a day and nothing changed anyway.</p>
+<p>If your monday.com pipeline feels like a place deals go to get lost rather than a place you can trust, that's a process problem — not a headcount problem. Here's the minimum that actually works.</p>
+<h2>The Problem</h2>
+<p>CRM hygiene advice is almost always written for companies with an ops team. It assumes someone has the time and mandate to run audits, enforce field standards, and chase reps for missing data. At five, ten, or even twenty people, that person doesn't exist. The founder is also closing deals. The sales manager is also prospecting. Nobody has a maintenance window.</p>
+<p>So the board drifts. Deals sit in the wrong stage for weeks. Close dates get pushed into next quarter as a reflex, not a reflection of reality. Fields that made sense eighteen months ago are now either empty or filled with something meaningless. And the pipeline number you quote in your Monday standup quietly stops meaning anything.</p>
+<p>The fix isn't to hire someone. The fix is to run a leaner system.</p>
+<h2>The Solution</h2>
+<p>The goal is a board you can trust in fifteen minutes a week, not a comprehensive CRM built for a company three times your size.</p>
+<p>That means two things: cutting what you track, and creating one repeatable moment to look at what's left.</p>
+<p><strong>Fields that actually matter at a five-to-fifteen person team:</strong></p>
+<ul><li>Deal name and primary contact</li>
+<li>Stage (kept to five or fewer — prospect, qualified, proposal, negotiation, closed)</li>
+<li>Deal value</li>
+<li>Expected close date</li>
+<li>Last activity date</li>
+<li>Owner</li>
+<li>Next step (a single text field, one sentence max)</li>
+<p></ul></p>
+<p>That's seven fields. Everything else — lead source attribution, multi-tier tagging, custom scoring columns — is a distraction until you have someone to maintain it. If you're tracking twenty-two fields, you're probably trusting zero of them.</p>
+<p><strong>The weekly check:</strong> Every Monday, one person (rotating or fixed) spends fifteen minutes on the board. They're looking for three things only: deals with no activity in the last fourteen days, deals with a close date that has already passed, and deals missing a next step. Those get flagged or updated. Everything else stays as-is.</p>
+<p>That's the whole routine.</p>
+<h2>Step by Step</h2>
+<li>Audit your current columns. Archive anything that's empty on more than half your deals.</li>
+<li>Rebuild your stage list to five or fewer. If you can't name what happens between two stages, merge them.</li>
+<li>Set a recurring fifteen-minute calendar block on Monday morning. Call it "Pipeline review." Assign it to one person.</li>
+<li>During that block, filter for: last activity older than 14 days, close date in the past, next step blank.</li>
+<li>For each flagged deal, either update it in sixty seconds or move it to a "Stalled" group so it stops inflating your pipeline number.</li>
+<li>Done.</li>
+<p>No prep. No reporting. No dashboard build. Just a board that reflects reality.</p>
+<h2>Real Example</h2>
+<p>A five-person B2B software team was tracking twenty-two fields on their monday.com board — including fields for lead source, referral partner, product interest (three separate columns), and two columns they couldn't explain. Almost none of them were filled in consistently.</p>
+<p>They cut to nine fields. They ran the fifteen-minute Monday check for six weeks. Within a month, their active pipeline had shrunk by roughly a third — not because they'd lost deals, but because those deals had already gone cold and were still showing up in the number. The pipeline they were left with was smaller but actual. They started making better decisions about where to spend time.</p>
+<p>Nine fields. One fifteen-minute block. Six weeks to trust the board again.</p>
+<h2>How to Get Started</h2>
+<p>The hardest part is knowing which deals are actually stalled versus which are just slow. If you do this by eye, you'll probably miss some — especially if you have more than twenty or thirty deals on the board.</p>
+<p>That's the specific problem the CRM Audit Tool is built for.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
