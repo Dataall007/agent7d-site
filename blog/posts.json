@@ -1,5 +1,19 @@
 [
   {
+    "slug": "when-your-crm-report-and-your-board-tell-different-stories-2026-12-28",
+    "title": "When Your CRM Report and Your Board Tell Different Stories",
+    "excerpt": "Two people pull numbers from the same monday.com workspace. One sees £180,000 in open pipeline. The other sees £140,000. Same deals, same week, same workspace —",
+    "category": "monday.com",
+    "tags": [
+      "monday"
+    ],
+    "product": "crm-audit",
+    "angle": "reporting-trust",
+    "date": "2026-12-28",
+    "dateStr": "December 28, 2026",
+    "readTime": "5 min read"
+  },
+  {
     "slug": "the-deal-aging-report-nobody-runs-in-monday-com-2026-12-27",
     "title": "The Deal Aging Report Nobody Runs in monday.com",
     "excerpt": "Most sales teams in monday.com know who owns a deal and what stage it's in. Almost none of them know how long the deal has actually been sitting there. Those ar",
