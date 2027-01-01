@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Fields Your Team Skips at Deal Creation — and Which Ones Matter — agent7d Blog</title>
+<meta name="description" content="Not every blank field is a problem. Some fields exist because someone thought they might be useful one day. Others — left empty — make it genuinely impossible t">
+<meta property="og:title" content="5 Fields Your Team Skips at Deal Creation — and Which Ones Matter">
+<meta property="og:description" content="Not every blank field is a problem. Some fields exist because someone thought they might be useful one day. Others — left empty — make it genuinely impossible t">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+</script>
+<style>
+:root{
+  --primary:#e11d48;--primary-hover:#be123c;--primary-light:#fef2f5;
+  --bg:#ffffff;--bg-2:#f9fafb;--bg-3:#f3f4f6;
+  --border:#e5e7eb;--text-1:#111827;--text-2:#374151;--text-3:#6b7280;--text-4:#9ca3af;
+  --font:'Plus Jakarta Sans',sans-serif;--t:0.15s ease;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;--bg-2:#111111;--bg-3:#1a1a1a;--border:#262626;
+  --text-1:#f9fafb;--text-2:#e5e7eb;--text-3:#9ca3af;--text-4:#6b7280;
+  --primary:#ff2056;--primary-light:rgba(255,32,86,0.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background var(--t),color var(--t)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.nav-wrap{width:100%;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:var(--text-1);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color var(--t)}
+.nav-links a:hover{color:var(--text-1)}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--text-3);font-size:16px;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.breadcrumb{font-size:13px;color:var(--text-4);margin-bottom:32px}
+.breadcrumb a{color:var(--text-3);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+.article-category{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.article-title{font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text-1);margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--text-4);margin-bottom:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-divider{height:1px;background:var(--border);margin-bottom:40px}
+/* A markdown horizontal rule inside the post body. Not .article-divider: that
+   class is for a div under the title, and an hr adds the browser's own inset
+   border on top of it — measured at 2px against the title divider's 1px, with
+   0 margin above and 40px below. This zeroes the border and evens the margins. */
+.md-rule{border:0;height:1px;background:var(--border);margin:40px 0}
+
+.article-body{font-size:17px;line-height:1.8;color:var(--text-2)}
+.article-body h2{font-size:26px;font-weight:700;color:var(--text-1);margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-size:20px;font-weight:600;color:var(--text-1);margin:28px 0 12px}
+.article-body p{margin-bottom:20px}
+.article-body ul,.article-body ol{padding-right:24px;margin-bottom:20px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--text-1);font-weight:600}
+.article-body code{background:var(--bg-3);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:14px;font-family:monospace}
+.article-body blockquote{border-right:4px solid var(--primary);padding:12px 20px;margin:24px 0;background:var(--bg-2);border-radius:0 8px 8px 0;color:var(--text-2);font-style:italic}
+
+.cta-box{background:var(--primary-light);border:1px solid rgba(225,29,72,0.2);border-radius:14px;padding:32px;margin:48px 0;text-align:center}
+.cta-box h3{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.cta-box p{color:var(--text-3);margin-bottom:20px;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:all var(--t);box-shadow:0 4px 20px rgba(225,29,72,0.25)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-4);font-size:13px}
+footer a{color:var(--text-3)}
+footer a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a href="/" class="logo">agent7<span>d</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/products/docuai/support/">DocuAI</a>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> → <a href="/blog/">Blog</a> → 5 Fields Your Team Skips at Deal Creation — and Which Ones Matter</div>
+  <div class="article-category">monday.com</div>
+  <h1 class="article-title">5 Fields Your Team Skips at Deal Creation — and Which Ones Matter</h1>
+  <div class="article-meta">
+    <span>📅 January 1, 2027</span>
+    <span>✍️ agent7d Team</span>
+    <span>⏱ 5 min read</span>
+  </div>
+  <div class="article-divider"></div>
+  <div class="article-body">
+    
+<p>Not every blank field is a problem. Some fields exist because someone thought they might be useful one day. Others — left empty — make it genuinely impossible to forecast your quarter, route a deal to the right rep, or know whether your pipeline number means anything at all.</p>
+<p>This post is about the second category.</p>
+<h2>The Problem</h2>
+<p>When a rep creates a deal in monday.com under pressure — end of a call, between meetings, phone in one hand — they fill in the name and move on. That's not laziness. That's a rational response to a board where every field looks equally optional and none of them block you from hitting Save.</p>
+<p>The downstream cost lands on you, not on them. You're looking at a pipeline total that includes deals with no value, no close date, and no assigned owner. You're trying to forecast from data that was never designed to be forecasted from.</p>
+<p>Here's the pattern I see most often: a team of eight reps is running about sixty open deals. The board shows a pipeline total of, say, $340,000. But when you filter for deals where close date is filled in, value is filled in, and an owner is assigned, that number drops to $180,000. The other $160,000 is a guess — deals someone entered, probably real, but with no information attached that makes them usable for any decision.</p>
+<p>The five fields responsible for most of this are not random. They're predictable.</p>
+<h2>The Solution</h2>
+<p>The goal isn't a data-entry project. It isn't a team meeting about CRM discipline. It's identifying which fields are structurally broken — optional when they shouldn't be — and fixing the board so completeness happens at creation, not in a quarterly cleanup sprint.</p>
+<p>The five fields that cause the most downstream damage when left blank:</p>
+<li><strong>Deal value</strong> — Without it, your pipeline total is fiction. Even a rough estimate at creation is better than nothing.</li>
+<li><strong>Expected close date</strong> — No close date means the deal has no place in any forecast view. It floats indefinitely.</li>
+<li><strong>Deal owner</strong> — When ownership is blank, follow-up falls through the floor. No one is accountable.</li>
+<li><strong>Lead source</strong> — You can't evaluate which channels are producing if half your deals have no source attached.</li>
+<li><strong>Stage at creation</strong> — If reps are entering deals mid-conversation without setting stage, your funnel view is immediately distorted.</li>
+<p>The fields that genuinely don't matter at creation: company size tiers, custom scoring fields, notes fields, and anything your ops team added for reporting purposes that reps have never found relevant. Leave those optional.</p>
+<h2>Step by Step</h2>
+<li>Open your deals board in monday.com and export the current item list to Excel or use board filters.</li>
+<li>Filter for blank values in each of the five fields above, one at a time. Count the gaps.</li>
+<li>For deal value, close date, and owner specifically — set these as required in your board's item creation form if you're using one. In monday.com, this is a form setting, not a column setting.</li>
+<li>If you're not using a creation form, build one. It takes under ten minutes and lets you mark fields as required without changing how the board looks to reps who are updating existing deals.</li>
+<li>For lead source and stage, add them to the creation form with a limited dropdown — five options maximum. More than five and reps start picking whatever is fastest.</li>
+<h2>Real Example</h2>
+<p>A sales manager at a professional services firm had a monday.com board with about forty open deals. Pipeline showed roughly $520,000. When she filtered for deals where all five fields were complete, twenty-three deals qualified. The remaining seventeen had at least one of the five fields blank — most had three or four empty.</p>
+<p>She added a creation form with deal value, close date, and owner marked as required. Lead source and stage were added as dropdowns. Within two weeks, new deals came in complete. She then ran a one-time cleanup on the existing seventeen, which took about an hour with a rep on a call to fill in what they knew.</p>
+<p>Her pipeline number became usable. Not perfect — but usable for forecasting and prioritisation in a way it hadn't been before.</p>
+<h2>How to Get Started</h2>
+<p>Pull your board today and run the five-field filter. If more than twenty percent of your open deals are missing deal value or close date, you have a structural problem, not a rep behaviour problem. Fix the form, not the people.</p>
+<p>Want to know what your own pipeline looks like under the hood? Run the free CRM Audit for monday.com — it scores your pipeline health, estimates the revenue sitting in stalled deals, and lists your first quick wins. <a href="https://agent7d.com/tools/crm-audit/">Get your free audit</a></p>
+  </div>
+  <div class="cta-box">
+    <h3>See where your monday.com pipeline is leaking</h3>
+    <p>The free CRM Audit scans your board for stuck deals, missing values and unowned records, and estimates the revenue sitting in stalled deals.</p>
+    <a href="https://agent7d.com/tools/crm-audit/" class="btn-primary">Run Your Free CRM Audit →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 agent7d · <a href="/products/docuai/privacy/">Privacy</a> · <a href="/products/docuai/terms/">Terms</a> · <a href="/blog/">Blog</a></p>
+</footer>
+<script>
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.querySelector('.theme-btn').textContent=next==='dark'?'🌙':'☀️';
+}
+document.querySelector('.theme-btn').textContent=
+  document.documentElement.getAttribute('data-theme')==='dark'?'🌙':'☀️';
+</script>
+</body>
+</html>
